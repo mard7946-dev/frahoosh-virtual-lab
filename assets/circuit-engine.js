@@ -15,7 +15,7 @@ while(walk){walk=false;edges.forEach(e=>{if(reachable.has(e.a)&&!reachable.has(e
 let nodes=edges.filter(e=>reachable.has(e.a)||reachable.has(e.b)).flatMap(e=>[e.a,e.b]).filter(n=>reachable.has(n));
 if(pPlus!==null){nodes.push(pPlus);if(reachable.has(pMinus))nodes.push(pMinus);nodes=[...new Set(nodes)]}
 const potentials=new Map();let solved=false;const shorted=!!source&&pPlus===pMinus;
-if(source&&!shorted&&nodes.length){
+if(source&&!shorted&&reachable.has(pMinus)&&nodes.length){
 const unknown=nodes.filter(n=>n!==pPlus&&n!==pMinus),idx=new Map(unknown.map((n,i)=>[n,i])),A=unknown.map(()=>unknown.map(()=>0)),B=unknown.map(()=>0);
 edges.forEach(e=>{if(e.a===e.b)return;const g=1/e.r,ia=idx.get(e.a),ib=idx.get(e.b);
 if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else B[ia]+=g*(e.b===pPlus?voltage:0)}
