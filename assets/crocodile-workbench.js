@@ -62,7 +62,7 @@ function renderCircuitDashboard(data){
 function simulate(){if(discipline==="physics"){renderCircuitDashboard(null);
 const circuit=window.FrahooshCircuitEngine.solve(items,wires);const {source,voltage,edges,solved,shorted,sourceCurrent,loadEdges,validLoads,equivalent}=circuit;
 const maxPower=Math.max(0,...loadEdges.map(e=>Math.abs(e.drop*e.current)));const branchGroups=new Map();loadEdges.forEach(e=>{const key=[e.a,e.b].sort().join("|");if(!branchGroups.has(key))branchGroups.set(key,branchGroups.size);e.it.branchIndex=solved&&Math.abs(e.current)>1e-9?branchGroups.get(key):null;e.it.power=Math.abs(e.drop*e.current);e.it.brightness=solved&&maxPower>0?Math.sqrt(e.it.power/maxPower):0;});
-const equivalent=solved&&Math.abs(sourceCurrent)>1e-9?voltage/Math.abs(sourceCurrent):null;
+
 const fmt=n=>Number(n||0).toFixed(3);
 const rows=loadEdges.map(e=>{const d=catalog().find(x=>x[0]===e.it.id);return (d?.[1]||e.it.id)+": "+fmt(e.readingVoltage)+" V، "+fmt(e.readingCurrent)+" A"});
 const meters=items.filter(x=>x.id==="ammeter"||x.id==="voltmeter"||x.id==="multimeter");
