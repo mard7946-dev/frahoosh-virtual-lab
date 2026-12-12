@@ -9,7 +9,7 @@ function readLiteral(name, nextName) {
   const start = source.indexOf('const ' + name + '=');
   assert.notEqual(start, -1, name + ' declaration exists');
   const valueStart = source.indexOf('=', start) + 1;
-  const end = source.indexOf(';\nconst ' + nextName, valueStart);
+  const marker = nextName === 'el' ? '\nfunction el(' : ';\nconst ' + nextName;\n  const end = source.indexOf(marker, valueStart);
   assert.notEqual(end, -1, name + ' declaration terminates');
   return vm.runInNewContext('(' + source.slice(valueStart, end) + ')');
 }
