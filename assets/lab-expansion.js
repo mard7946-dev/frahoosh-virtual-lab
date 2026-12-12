@@ -37,10 +37,10 @@
   $("equipmentGrid").innerHTML=arr.map(x=>'<div class="equipment-card" draggable="true" data-id="'+x[0]+'"><div class="thumb">'+art(x[4])+'</div><b>'+x[1]+'</b><small>'+x[5]+'</small></div>').join("");
   document.querySelectorAll(".equipment-card").forEach(el=>{el.ondragstart=e=>e.dataTransfer.setData("equipment",el.dataset.id);el.onclick=()=>add(el.dataset.id)});
  };
- const select=$("experimentSelect");
+ const expSelect=$("experimentSelect");
  function loadExperiments(){
-  select.innerHTML=modes[mode].experiments.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");
-  exp=select.value; graph=[];draw();
+  expSelect.innerHTML=modes[mode].experiments.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");
+  exp=expSelect.value; graph=[];draw();
   $("labTitle")?.remove();
   document.querySelector(".lab-title strong").textContent=modes[mode].title;
   document.querySelector(".lab-title small").textContent=modes[mode].sub;
@@ -81,7 +81,7 @@
  };
  function switchMode(next){mode=next;document.querySelectorAll(".discipline-nav button").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));placed=[];selected=null;renderBench();select(null);loadExperiments();$("benchStatus").textContent="فضای آزمایشگاه تغییر کرد";$("runStatus").textContent="آزمایش آمادهٔ اجراست";$("runLed").classList.remove("running")}
  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
- select.onchange=()=>{exp=select.value;graph=[];draw();buildControls();update(false);$("runStatus").textContent="آزمایش آمادهٔ اجراست"};
+ expSelect.onchange=()=>{exp=expSelect.value;graph=[];draw();buildControls();update(false);$("runStatus").textContent="آزمایش آمادهٔ اجراست"};
  $("runExperiment").onclick=()=>{update(true);$("runLed").classList.add("running");$("runStatus").textContent="یک اندازه‌گیری ثبت شد";toast("اندازه‌گیری علمی به نمودار افزوده شد")};
  $("resetExperiment").onclick=()=>{graph=[];draw();buildControls();update(false);$("runLed").classList.remove("running");$("runStatus").textContent="آزمایش بازنشانی شد"};
  $("clearGraph").onclick=()=>{graph=[];draw()};
