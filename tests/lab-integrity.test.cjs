@@ -9,9 +9,11 @@ function readLiteral(name, nextName) {
   const start = source.indexOf('const ' + name + '=');
   assert.notEqual(start, -1, name + ' declaration exists');
   const valueStart = source.indexOf('=', start) + 1;
-  const marker = nextName === "el" ? "\\nfunction el(" : ";\\nconst " + nextName;
+  const marker = nextName === 'el' ? '\nfunction el(' : ';\nconst ' + nextName;
   const end = source.indexOf(marker, valueStart);
-  assert.notEqual(end, -1, name + ' declaration terminates');\n  const literal = source.slice(valueStart, end).replace(/;\\s*$/, '');\n  return vm.runInNewContext('(' + literal + ')');
+  assert.notEqual(end, -1, name + ' declaration terminates');
+  const literal = source.slice(valueStart, end).replace(/;\s*$/, '');
+  return vm.runInNewContext('(' + literal + ')');
 }
 
 const definitions = readLiteral('definitions', 'groups');
@@ -49,8 +51,7 @@ function connected(items, wires, a, b) {
   const end = source.indexOf('\nfunction renderExperimentActions', start);
   assert.ok(start >= 0 && end > start, 'connected() implementation can be located');
   const fn = source.slice(start, end);
-  const context = { items, wires };
-  return vm.runInNewContext(fn + '\nconnected(' + JSON.stringify(a) + ',' + JSON.stringify(b) + ')', context);
+  return vm.runInNewContext(fn + '\nconnected(' + JSON.stringify(a) + ',' + JSON.stringify(b) + ')', { items, wires });
 }
 
 test('closed circuit path is detected through a load', () => {
@@ -60,17 +61,13 @@ test('closed circuit path is detected through a load', () => {
 });
 
 test('open switch interrupts internal connectivity', () => {
-  const items = [{ uid: 'sw', id: 'switch', closed: false }];
-  assert.equal(connected(items, [], 'sw:L', 'sw:R'), false);
+  assert.equal(connected([{ uid: 'sw', id: 'switch', closed: false }], [], 'sw:L', 'sw:R'), false);
 });
 
 test('closed switch completes internal connectivity', () => {
-  const items = [{ uid: 'sw', id: 'switch', closed: true }];
-  assert.equal(connected(items, [], 'sw:L', 'sw:R'), true);
+  assert.equal(connected([{ uid: 'sw', id: 'switch', closed: true }], [], 'sw:L', 'sw:R'), true);
 });
 
 test('an isolated wire does not connect unrelated terminals', () => {
-  const items = [];
-  const wires = [{ a: 'x:L', b: 'x:R' }];
-  assert.equal(connected(items, wires, 'x:L', 'y:R'), false);
+  assert.equal(connected([], [{ a: 'x:L', b: 'x:R' }], 'x:L', 'y:R'), false);
 });
