@@ -3,3 +3,9 @@
 #experiments{padding:0 0 4px}
 .experiment button{line-height:1.5}
 @media(max-width:620px){.part-category{position:static}}
+
+.experiment-actions{max-height:220px;overflow:auto}
+.experiment-actions p{line-height:1.7}
+#experimentActions{padding:4px 8px 8px}
+#experimentActions .wide{margin:4px 0;width:100%}
+@media(max-width:620px){.experiment-actions{max-height:none}}
