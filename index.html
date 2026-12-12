@@ -1,75 +1,53 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
 <title>آزمایشگاه مجازی فراهوش نوین</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1726;--panel:#13263b;--panel2:#1a334d;--line:#29445f;--text:#edf5ff;--muted:#a9bfd3;--cyan:#54d6d0;--gold:#ffc76a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#1d3d58 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{padding:26px 5vw 20px;border-bottom:1px solid var(--line);background:#0c1b2bdc}
-header small{color:var(--cyan)}h1{font-size:clamp(1.45rem,4vw,2.5rem);margin:5px 0}header p{color:var(--muted);margin:0}
-main{width:min(1200px,94vw);margin:28px auto}.panel{background:linear-gradient(145deg,#172e45,#102238);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 14px 35px #0003}
-h2,h3{margin-top:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-label{display:block;color:#c5d7e7;font-size:.9rem;margin-bottom:5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1c2d;color:var(--text);font:inherit}
-button{border:0;border-radius:10px;padding:11px 18px;background:var(--cyan);color:#06212b;font:inherit;font-weight:bold;cursor:pointer}button.secondary{background:#28445e;color:var(--text);border:1px solid #3b5b78}
-button:disabled{opacity:.5;cursor:not-allowed}.grade{padding:16px;border:1px solid var(--line);border-radius:14px;background:#10243a;cursor:pointer}.grade:hover,.grade.active{border-color:var(--cyan);background:#17364b}.grade strong{display:block;font-size:1.1rem}.tag{display:inline-block;color:var(--gold);font-size:.8rem}
-#workspace{display:grid;grid-template-columns:260px 1fr;gap:16px}.shelf{background:#0c1d2d;border:1px solid var(--line);border-radius:14px;padding:14px}.tool{padding:10px;margin:8px 0;border:1px solid #36536d;border-radius:10px;background:#1b354d;cursor:grab}.tool:active{cursor:grabbing}.bench{min-height:300px;border:2px dashed #52718b;border-radius:14px;padding:16px;background:linear-gradient(#18314a,#10243a)}.bench.over{border-color:var(--cyan);background:#16394a}.placed{display:inline-flex;gap:8px;align-items:center;padding:9px 12px;margin:6px;background:#264761;border-radius:10px;border:1px solid #52718b}.placed button{padding:2px 8px;background:#744d45;color:white}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hidden{display:none}.note{font-size:.85rem;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right}footer{text-align:center;color:var(--muted);padding:30px}
-@media(max-width:760px){#workspace{grid-template-columns:1fr}.shelf{order:2}}
-</style>
+<link rel="stylesheet" href="assets/lab.css">
 </head>
 <body>
-<header><small>یادگیری هوشمند · تجربه‌محور · پژوهش‌محور</small><h1>آزمایشگاه مجازی فراهوش نوین</h1><p>به آزمایشگاه مجازی استاد حسن مردانه جهان تیغ در فراهوش نوین خوش آمدید.</p></header>
-<main>
-<section class="panel" id="identity">
-<h2>ورود به محیط آزمایشگاه</h2><p class="muted">این اطلاعات فقط برای ثبت گزارش فعالیت آزمایشگاهی استفاده می‌شود و ورود به حساب کاربری نیست.</p>
-<div class="grid">
-<div><label for="student">لطفا نام و نام خانوادگی خود را وارد کنید.</label><input id="student" autocomplete="name"></div>
-<div><label for="teacher">نام دبیر آزمایشگاه و یا علوم خود را وارد کنید</label><input id="teacher"></div>
-<div><label for="school">نام دبیرستان محل تحصیل خود را وارد کنید</label><input id="school"></div>
-</div><div class="actions"><button id="enter">ورود به آزمایشگاه</button></div>
-</section>
-<section class="panel hidden" id="catalog">
-<h2>انتخاب مقطع و پایه</h2><h3>متوسطهٔ اول</h3><div class="grid" id="middle"></div>
-<h3 style="margin-top:22px">متوسطهٔ دوم</h3><div class="grid" id="high"></div>
-</section>
-<section class="panel hidden" id="lab">
-<div class="grid"><div><span class="tag" id="level"></span><h2 id="experimentTitle">میز کار آزمایشگاه</h2><p class="muted" id="experimentDesc">ابزارها را از قفسه انتخاب کنید و به میز کار بکشید.</p></div><div><label for="experiment">موضوع آزمایش</label><select id="experiment"></select></div></div>
-<div id="workspace">
-<aside class="shelf"><h3>قفسهٔ ابزارها</h3><p class="note">ابزار مورد نیاز را بکشید یا لمس کنید تا به میز اضافه شود.</p><div id="tools"></div></aside>
-<div><h3>میز کار و چیدمان آزمایش</h3><div class="bench" id="bench"><span class="muted" id="empty">ابزارها را اینجا قرار دهید.</span></div>
-<div class="actions"><button id="timerStart" class="secondary">شروع زمان‌سنج</button><button id="timerStop" class="secondary">توقف زمان‌سنج</button><button id="clear" class="secondary">پاک‌کردن میز</button></div><p id="timer" class="tag">زمان سپری‌شده: ۰ ثانیه</p>
-</div></div>
-<div class="panel" style="margin-top:18px;background:#0d2032"><h3>دفتر ثبت مشاهدات</h3><div class="grid"><div><label for="measurement">مقدار اندازه‌گیری‌شده</label><input id="measurement" placeholder="مثلاً ۲٫۵"></div><div><label for="unit">یکا</label><input id="unit" placeholder="مثلاً متر یا ثانیه"></div><div><label for="observation">مشاهده و توضیح</label><input id="observation" placeholder="چه چیزی مشاهده کردید؟"></div></div><div class="actions"><button id="record">ثبت در جدول</button><button id="report" class="secondary">دریافت گزارش آزمایش</button></div><table><thead><tr><th>ردیف</th><th>اندازه‌گیری</th><th>یکا</th><th>مشاهده</th></tr></thead><tbody id="records"></tbody></table></div>
-</section>
-</main><footer>آزمایشگاه مجازی فراهوش نوین · محیط یادگیری و کاوش علمی</footer>
-<script>
-const topics={
-7:["اندازه‌گیری و ابزارهای سنجش","نیرو و حرکت","انرژی و تبدیل‌های آن","دما و انتقال گرما"],
-8:["فشار در مایعات و گازها","نیروها و ماشین‌های ساده","نور و بازتاب","صوت و ویژگی‌های آن"],
-9:["حرکت و نمودارهای حرکت","نیرو و برهم‌کنش","فشار و کاربردهای آن","ماشین‌ها و انتقال نیرو"],
-10:["فیزیک و اندازه‌گیری","کار، انرژی و توان","ویژگی‌های فیزیکی مواد","دما و گرما"],
-11:["الکتریسیتهٔ ساکن","جریان الکتریکی و مدارهای جریان مستقیم","مغناطیس","القای الکترومغناطیسی و جریان متناوب"],
-12:["حرکت بر خط راست","دینامیک و حرکت دایره‌ای","نوسان و موج","برهم‌کنش‌های موج","فیزیک اتمی و هسته‌ای"]
-};
-const apparatus=["خط‌کش مدرج","ترازو","زمان‌سنج","نیروسنج","استوانهٔ مدرج","دماسنج","فنر","وزنه","سطح شیب‌دار","لامپ و باتری","کلید و سیم رابط","آینه","منشور","ظرف آب"];
-let identity={},selected=7,elapsed=0,tick=null,rows=[];
-const $=id=>document.getElementById(id);
-function makeGrade(n){let div=document.createElement("div");div.className="grade";div.innerHTML='<span class="tag">'+(n<10?"متوسطهٔ اول":"متوسطهٔ دوم")+'</span><strong>پایهٔ '+["","", "","", "","", "", "هفتم","هشتم","نهم","دهم","یازدهم","دوازدهم"][n]+'</strong><span class="muted">'+(n<10?"علوم":"فیزیک")+'</span>';div.onclick=()=>chooseGrade(n,div);return div}
-for(let n=7;n<=9;n++)$("middle").append(makeGrade(n));for(let n=10;n<=12;n++)$("high").append(makeGrade(n));
-$("enter").onclick=()=>{identity={student:$("student").value.trim(),teacher:$("teacher").value.trim(),school:$("school").value.trim()};if(Object.values(identity).some(v=>!v)){alert("لطفاً هر سه بخش اطلاعات را تکمیل کنید.");return}$("identity").classList.add("hidden");$("catalog").classList.remove("hidden")};
-function chooseGrade(n,el){selected=n;document.querySelectorAll(".grade").forEach(x=>x.classList.remove("active"));el.classList.add("active");$("lab").classList.remove("hidden");$("level").textContent=n<10?"علوم · متوسطهٔ اول":"فیزیک · متوسطهٔ دوم";let sel=$("experiment");sel.innerHTML="";topics[n].forEach((t,i)=>{let o=document.createElement("option");o.value=i;o.textContent="موضوع "+(i+1)+" · "+t;sel.append(o)});setExperiment()}
-function setExperiment(){let title=topics[selected][+$("experiment").value||0];$("experimentTitle").textContent=title;$("experimentDesc").textContent="موضوع انتخاب‌شده: "+title+"؛ ابزارهای مناسب را انتخاب و چیدمان آزمایش را طراحی کنید."}
-$("experiment").onchange=setExperiment;
-apparatus.forEach((name,i)=>{let d=document.createElement("div");d.className="tool";d.draggable=true;d.textContent="＋ "+name;d.dataset.name=name;d.ondragstart=e=>e.dataTransfer.setData("text/plain",name);d.onclick=()=>place(name);$("tools").append(d)});
-function place(name){$("empty").classList.add("hidden");let p=document.createElement("span");p.className="placed";p.textContent=name;let b=document.createElement("button");b.textContent="×";b.title="حذف ابزار";b.onclick=()=>p.remove();p.append(b);$("bench").append(p)}
-$("bench").ondragover=e=>{e.preventDefault();$("bench").classList.add("over")};$("bench").ondragleave=()=>$("bench").classList.remove("over");$("bench").ondrop=e=>{e.preventDefault();$("bench").classList.remove("over");place(e.dataTransfer.getData("text/plain"))};
-$("clear").onclick=()=>{$("bench").querySelectorAll(".placed").forEach(x=>x.remove());$("empty").classList.remove("hidden")};
-function showTimer(){$("timer").textContent="زمان سپری‌شده: "+elapsed+" ثانیه"}
-$("timerStart").onclick=()=>{if(tick)return;tick=setInterval(()=>{elapsed++;showTimer()},1000)};
-$("timerStop").onclick=()=>{clearInterval(tick);tick=null};
-$("record").onclick=()=>{let m=$("measurement").value.trim(),u=$("unit").value.trim(),o=$("observation").value.trim();if(!m&&!o){alert("ابتدا یک اندازه‌گیری یا مشاهده وارد کنید.");return}rows.push({m,u,o});let tr=document.createElement("tr");[rows.length,m,u,o].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});$("records").append(tr);$("measurement").value="";$("unit").value="";$("observation").value=""};
-$("report").onclick=()=>{let title=topics[selected][+$("experiment").value||0],tools=[...$("bench").querySelectorAll(".placed")].map(x=>x.firstChild.textContent).join("، ");let report="گزارش آزمایشگاه مجازی فراهوش نوین\nنام دانش‌آموز: "+identity.student+"\nدبیر: "+identity.teacher+"\nمدرسه: "+identity.school+"\nپایه: "+selected+"\nموضوع: "+title+"\nابزارهای انتخاب‌شده: "+tools+"\nزمان ثبت‌شده: "+elapsed+" ثانیه\n\n"+rows.map((r,i)=>(i+1)+") "+r.m+" "+r.u+" — "+r.o).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));a.download="gozaresh-azmayesh.txt";a.click();URL.revokeObjectURL(a.href)};
-</script></body></html>
+<div class="app-shell">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">F<span>+</span></div><div><strong>فراهوش <b>LAB</b></strong><small>آزمایشگاه مجازی نوین</small></div></div>
+ <div class="lab-title"><span class="live-dot"></span><div><strong>آزمایشگاه فیزیک</strong><small>محیط کار آزاد · همه پایه‌ها</small></div></div>
+ <div class="top-actions"><button id="helpBtn" class="icon-btn" title="راهنما">؟</button><button id="reportBtn" class="soft-btn">گزارش آزمایش</button><div class="avatar">هـ</div></div>
+</header>
+<div class="identity-strip" id="identityStrip">
+ <span>پژوهشگر:</span><input id="studentName" placeholder="نام و نام خانوادگی" aria-label="نام دانش‌آموز">
+ <span>دبیر:</span><input id="teacherName" placeholder="نام دبیر" aria-label="نام دبیر">
+ <span>مدرسه:</span><input id="schoolName" placeholder="نام دبیرستان" aria-label="نام مدرسه">
+ <button id="saveIdentity">ثبت مشخصات</button><small id="identityStatus">برای درج در گزارش آزمایش</small>
+</div>
+<main class="main-grid">
+ <aside class="equipment-panel panel">
+  <div class="panel-heading"><div><span class="eyebrow">EQUIPMENT LIBRARY</span><h2>قفسه تجهیزات</h2></div><span class="count" id="equipmentCount">۱۳ وسیله</span></div>
+  <label class="search-box"><span>⌕</span><input id="equipmentSearch" placeholder="جست‌وجوی ابزار..."></label>
+  <nav class="category-tabs" id="categoryTabs"><button class="active" data-category="all">همه</button><button data-category="electric">الکتریکی</button><button data-category="measure">اندازه‌گیری</button><button data-category="mechanic">مکانیک</button><button data-category="optics">نور</button></nav>
+  <div class="equipment-grid" id="equipmentGrid"></div>
+  <div class="shelf-tip"><span>✥</span><div><b>راهنمای استفاده</b><small>وسیله را بکشید و روی میز رها کنید؛ یا روی آن بزنید.</small></div></div>
+ </aside>
+ <section class="work-area">
+  <div class="work-toolbar"><div><span class="eyebrow">WORKSPACE / 01</span><h1>میز کار آزمایشگاه</h1></div><div class="toolbar-actions"><button id="undoBtn" class="tool-btn">↶ بازگردانی</button><button id="clearBench" class="tool-btn danger">پاک‌سازی میز</button><button id="zoomBtn" class="tool-btn">＋ بزرگ‌نمایی</button></div></div>
+  <div class="bench-frame"><div class="bench-ruler"><span>میز آزمایشگاهی · سطح کار ضدلغزش</span><span id="benchStatus">آمادهٔ چیدمان</span></div>
+   <div class="bench" id="bench" aria-label="میز کار؛ ابزارها را اینجا قرار دهید"><div class="bench-grid"></div><div class="bench-empty" id="benchEmpty"><div class="empty-icon">⌁</div><b>میز کار شما آماده است</b><span>ابزارها را از قفسه انتخاب کنید و به این قسمت بکشید.</span></div><div class="bench-items" id="benchItems"></div></div>
+   <div class="bench-footer"><span>DRAG & DROP · چیدمان آزاد تجهیزات</span><span id="objectCount">۰ وسیله روی میز</span></div>
+  </div>
+  <section class="experiment-dock panel"><div class="dock-head"><div><span class="eyebrow">EXPERIMENT STUDIO</span><h2>میز فرمان آزمایش</h2></div><div class="experiment-picker"><label for="experimentSelect">آزمایش فعال</label><select id="experimentSelect"><option value="ohm">بررسی رابطهٔ ولتاژ و جریان (قانون اهم)</option><option value="motion">بررسی حرکت و اندازه‌گیری زمان</option><option value="spring">بررسی رابطهٔ نیرو و کشیدگی فنر</option></select></div></div>
+   <div class="dock-content"><div class="control-block"><div class="control-title">کنترل آزمایش</div><div class="control-row"><button id="runExperiment" class="run-btn">▶ اجرای آزمایش</button><button id="pauseExperiment" class="tool-btn">Ⅱ توقف</button><button id="resetExperiment" class="tool-btn">⟲ بازنشانی</button></div><div class="status-line"><i id="runLed"></i><span id="runStatus">آزمایش اجرا نشده است</span></div></div>
+    <div class="control-block parameter-block"><div class="control-title">پارامترهای قابل تغییر</div><div id="parameterControls"></div></div>
+    <div class="control-block readout-block"><div class="control-title">اندازه‌گیری زنده</div><div class="readouts"><div><small>کمیت اول</small><b id="voltageValue">—</b><em id="unitOne">V</em></div><div><small>کمیت دوم</small><b id="currentValue">—</b><em id="unitTwo">A</em></div><div><small>کمیت سوم</small><b id="resistanceValue">—</b><em id="unitThree">Ω</em></div></div></div>
+   </div><div class="graph-wrap"><div class="graph-head"><div><b>نمودار داده‌های آزمایش</b><small id="graphCaption">با اجرای آزمایش، داده‌ها ثبت می‌شوند.</small></div><button id="clearGraph" class="tool-btn">پاک‌کردن داده‌ها</button></div><canvas id="dataGraph" width="900" height="230"></canvas></div>
+  </section>
+ </section>
+ <aside class="inspector panel"><div class="panel-heading"><div><span class="eyebrow">PROPERTY INSPECTOR</span><h2>تنظیمات و مشخصات</h2></div><span class="inspect-icon">⚙</span></div>
+  <div id="inspectorContent" class="inspector-content"><div class="inspector-empty"><div>⌖</div><b>وسیله‌ای انتخاب نشده</b><span>برای مشاهدهٔ مشخصات و تنظیمات، روی یکی از وسایل میز کار بزنید.</span></div></div>
+  <div class="notebook"><div class="notebook-head"><span>✎</span><b>دفترچه پژوهشگر</b></div><label for="hypothesis">فرضیهٔ من</label><textarea id="hypothesis" rows="3" placeholder="پیش‌بینی می‌کنم اگر..."></textarea><label for="observation">مشاهده و نتیجه‌گیری</label><textarea id="observation" rows="4" placeholder="آنچه در آزمایش مشاهده کردم..."></textarea><button id="saveNotes" class="soft-btn full">ذخیره در دفترچه</button><small id="notesStatus"></small></div>
+ </aside>
+</main>
+<footer><span>فراهوش نوین</span><span>محیط شبیه‌سازی آموزشی · نسخهٔ توسعه</span><span>ساخته‌شده برای کاوش، تجربه و کشف</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop hidden" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="eyebrow">QUICK GUIDE</span><h2>شروع کار در آزمایشگاه</h2><ol><li>از قفسه، ابزار موردنظر را به میز بکشید.</li><li>برای انتخاب و تنظیم وسیله روی آن کلیک کنید.</li><li>آزمایش را از میز فرمان انتخاب و پارامترهای آن را تغییر دهید.</li><li>پس از چیدمان تجهیزات، اجرای آزمایش را بزنید و داده‌ها را بررسی کنید.</li></ol><p>این نسخه، نمونهٔ اولیهٔ هستهٔ تعاملی است؛ اتصال فیزیکی سیم‌ها و مدل‌های تخصصی هر آزمایش در مراحل بعدی تکمیل می‌شود.</p></div></div>
+<script src="assets/lab.js"></script>
+</body></html>
