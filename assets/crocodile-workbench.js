@@ -30,7 +30,7 @@ function renderTree(){$("tree").innerHTML='<button class="folder active">▾ '+(
 function renderParts(){let q=$("search").value.trim();let rows=catalog().filter(x=>(!activeKit.length||activeKit.includes(x[0]))&&(x[1].includes(q)||x[6].includes(q)));let cats=[...new Set(rows.map(x=>x[6]))];$("parts").innerHTML=cats.map(c=>'<div class="part-category">'+c+'</div>'+rows.filter(x=>x[6]===c).map(x=>'<div class="part" draggable="true" data-id="'+x[0]+'"><span class="glyph">'+x[2]+'</span><small>'+x[1]+'</small></div>').join("")).join("");document.querySelectorAll(".part").forEach(p=>{p.ondragstart=e=>e.dataTransfer.setData("part",p.dataset.id);p.onclick=()=>addPart(p.dataset.id)})}
 function renderExperiments(){$("experiments").innerHTML=experiments[discipline].map((x,i)=>'<button data-exp="'+i+'">'+x.name+'</button>').join("");document.querySelectorAll("[data-exp]").forEach(b=>b.onclick=()=>loadExperiment(+b.dataset.exp))}
 function addPart(id,x=150+Math.random()*500,y=130+Math.random()*300){let d=catalog().find(x=>x[0]===id);if(!d)return;let it={uid:Math.random().toString(36).slice(2,9),id,x,y,value:d[5],closed:true};items.push(it);selected=it.uid;renderStage();renderProps()}
-function renderStage(){let s=$("stage");s.innerHTML="";let g=el("g",{transform:"scale("+zoom+")"},s);wires.forEach(w=>{let [au,as]=w.a.split(":"),[bu,bs]=w.b.split(":");let a=items.find(i=>i.uid===au),b=items.find(i=>i.uid===bu);if(a&&b){let ax=a.x+(as==="R"?96:0),bx=b.x+(bs==="R"?96:0);el("path",{d:"M"+ax+" "+(a.y+31)+" C"+(ax+(bx-ax)*.35)+" "+(a.y+31)+" "+(bx-(bx-ax)*.35)+" "+(b.y+31)+" "+bx+" "+(b.y+31),class:"wire"},g)}});items.forEach(it=>{let d=catalog().find(x=>x[0]===it.id);if(!d)return;let o=el("g",{class:"object"+(selected===it.uid?" selected":""),transform:"translate("+it.x+" "+it.y+")","data-uid":it.uid},g);el("rect",{class:"body",x:0,y:0,width:96,height:62,rx:5,fill:it.id==="battery"?"#e4e8ed":it.id==="lamp"?"#fff5cf":it.id==="beaker"?"#d8edf1":"#edf1f2",stroke:"#58717e","stroke-width":1.5},o);el("text",{x:48,y:25,"text-anchor":"middle","font-size":25},o).textContent=d[2];el("text",{x:48,y:51,"text-anchor":"middle","font-size":10},o).textContent=d[1];if(discipline==="physics"&&["battery","lamp","resistor","switch","ammeter","voltmeter"].includes(it.id)){el("circle",{class:"port",cx:0,cy:31,r:6,"data-port":it.uid+":L"},o);el("circle",{class:"port",cx:96,cy:31,r:6,"data-port":it.uid+":R"},o)}o.addEventListener("pointerdown",e=>{if(e.target.classList.contains("port")){wireClick(e.target.getAttribute("data-port"));e.stopPropagation();return}selected=it.uid;drag={uid:it.uid,sx:e.clientX,sy:e.clientY,ox:it.x,oy:it.y};renderProps();o.setPointerCapture(e.pointerId)});o.addEventListener("pointermove",e=>{if(!drag||drag.uid!==it.uid)return;it.x=Math.max(0,drag.ox+(e.clientX-drag.sx)*1200/s.clientWidth/zoom);it.y=Math.max(0,drag.oy+(e.clientY-drag.sy)*700/s.clientHeight/zoom);o.setAttribute("transform","translate("+it.x+" "+it.y+")");});o.addEventListener("pointerup",()=>{drag=null;renderStage()})});$("emptyHint").style.display=items.length?"none":"block";$("simStatus").textContent=running?"شبیه‌سازی در حال اجرا":"شبیه‌سازی متوقف است"}
+function renderStage(){let s=$("stage");s.innerHTML="";let g=el("g",{transform:"scale("+zoom+")"},s);wires.forEach(w=>{let [au,as]=w.a.split(":"),[bu,bs]=w.b.split(":");let a=items.find(i=>i.uid===au),b=items.find(i=>i.uid===bu);if(a&&b){let ax=a.x+(as==="R"?96:0),bx=b.x+(bs==="R"?96:0);el("path",{d:"M"+ax+" "+(a.y+31)+" C"+(ax+(bx-ax)*.35)+" "+(a.y+31)+" "+(bx-(bx-ax)*.35)+" "+(b.y+31)+" "+bx+" "+(b.y+31),class:"wire"},g)}});items.forEach(it=>{let d=catalog().find(x=>x[0]===it.id);if(!d)return;let o=el("g",{class:"object"+(selected===it.uid?" selected":""),transform:"translate("+it.x+" "+it.y+")","data-uid":it.uid},g);el("rect",{class:"body",x:0,y:0,width:96,height:62,rx:5,fill:it.id==="battery"?"#e4e8ed":it.id==="lamp"?"#fff5cf":it.id==="beaker"?"#d8edf1":"#edf1f2",stroke:"#58717e","stroke-width":1.5},o);el("text",{x:48,y:25,"text-anchor":"middle","font-size":25},o).textContent=d[2];el("text",{x:48,y:51,"text-anchor":"middle","font-size":10},o).textContent=d[1];if(discipline==="physics"&&["battery","cell","lamp","resistor","rheostat","switch","ammeter","voltmeter","multimeter"].includes(it.id)){el("circle",{class:"port",cx:0,cy:31,r:6,"data-port":it.uid+":L"},o);el("circle",{class:"port",cx:96,cy:31,r:6,"data-port":it.uid+":R"},o)}o.addEventListener("pointerdown",e=>{if(e.target.classList.contains("port")){wireClick(e.target.getAttribute("data-port"));e.stopPropagation();return}selected=it.uid;drag={uid:it.uid,sx:e.clientX,sy:e.clientY,ox:it.x,oy:it.y};renderProps();o.setPointerCapture(e.pointerId)});o.addEventListener("pointermove",e=>{if(!drag||drag.uid!==it.uid)return;it.x=Math.max(0,drag.ox+(e.clientX-drag.sx)*1200/s.clientWidth/zoom);it.y=Math.max(0,drag.oy+(e.clientY-drag.sy)*700/s.clientHeight/zoom);o.setAttribute("transform","translate("+it.x+" "+it.y+")");});o.addEventListener("pointerup",()=>{drag=null;renderStage()})});$("emptyHint").style.display=items.length?"none":"block";$("simStatus").textContent=running?"شبیه‌سازی در حال اجرا":"شبیه‌سازی متوقف است"}
 function wireClick(port){if(!wireStart){wireStart=port;$("status").textContent="پایانهٔ دوم را انتخاب کنید"}else if(wireStart!==port){wires.push({a:wireStart,b:port});wireStart=null;renderStage();simulate()}else{wireStart=null;$("status").textContent="اتصال لغو شد"}}
 function renderProps(){let it=items.find(i=>i.uid===selected);if(!it){$("properties").innerHTML='<p class="muted">برای دیدن ویژگی‌ها، یک وسیله را انتخاب کنید.</p>';return}let d=catalog().find(x=>x[0]===it.id);$("properties").innerHTML='<div class="prop-row"><label>وسیله</label><b>'+d[1]+'</b></div><div class="prop-row"><label>شناسه</label><span>'+it.uid+'</span></div><div class="prop-row"><label>مقدار / مشخصه</label><input id="propValue" type="number" step="any" value="'+it.value+'"></div>'+((it.id==="ammeter"||it.id==="voltmeter"||it.id==="multimeter")?'<div class="prop-row"><label>خوانده‌شده</label><b>'+(it.reading==null?"—":it.reading.toFixed(it.id==="voltmeter"?2:3)+(it.id==="voltmeter"?" V":" A"))+'</b></div>':"")+(it.id==="switch"?'<div class="prop-row"><label>وضعیت کلید</label><input id="switchState" type="checkbox" '+(it.closed?"checked":"")+'></div>':"")+'<div class="prop-actions"><button id="deletePart">حذف</button><button id="duplicatePart">تکثیر</button></div>'; $("propValue").onchange=e=>{it.value=+e.target.value;simulate();renderProps()};if($("switchState"))$("switchState").onchange=e=>{it.closed=e.target.checked;simulate()};$("deletePart").onclick=()=>{items=items.filter(x=>x.uid!==it.uid);wires=wires.filter(w=>!w.a.startsWith(it.uid+":")&&!w.b.startsWith(it.uid+":"));selected=null;renderStage();renderProps()};$("duplicatePart").onclick=()=>addPart(it.id,it.x+25,it.y+25)}
 function has(id){return items.some(x=>x.id===id)}
@@ -48,9 +48,71 @@ else if(discipline==="biology"&&name.includes("میکروسکوپ")){experimentP
 else if(discipline==="biology"){experimentProgress++;experimentResult="مدل مشاهده زیستی آماده است؛ اجزای نمونه را انتخاب کنید و توضیحات آن‌ها را در پنل ویژگی‌ها بررسی کنید.";experimentProgress=0}
 else{experimentProgress++;experimentResult="مرحله مدل اجرا شد. مقادیر ابزارها را تغییر دهید و نتیجه را دوباره بررسی کنید.";experimentProgress=0}
 renderExperimentActions();simulate()}
-function simulate(){if(discipline==="physics"){let battery=items.find(i=>i.id==="battery"||i.id==="cell"),loads=items.filter(i=>i.id==="resistor"||i.id==="lamp"),switchOpen=items.some(i=>i.id==="switch"&&!i.closed);let path=!!battery&&connected(battery.uid+":L",battery.uid+":R")&&loads.some(load=>connected(battery.uid+":L",load.uid+":L")||connected(battery.uid+":L",load.uid+":R"));let resistance=loads.reduce((sum,x)=>sum+Math.max(.1,Number(x.value)||1),0);let current=path&&!switchOpen?(Number(battery.value)||0)/resistance:0;let sourceVoltage=Number(battery?.value)||0;let ammeters=items.filter(x=>x.id==="ammeter"||x.id==="multimeter"),voltmeters=items.filter(x=>x.id==="voltmeter"||x.id==="multimeter");ammeters.forEach(m=>m.reading=path&&!switchOpen?current:0);voltmeters.forEach(m=>m.reading=path&&!switchOpen?sourceVoltage:0);let magnets=items.filter(x=>x.id==="magnet"||x.id==="horseshoe");if(magnets.length&&has("compass"))$("readout").textContent="مغناطیس: قطب‌نما در حضور آهنربا جهت میدان را نشان می‌دهد؛ تعداد آهنربا: "+magnets.length;else $("readout").textContent="منبع: "+sourceVoltage.toFixed(2)+" V | جریان مدار: "+current.toFixed(3)+" A"+(ammeters.length?" | آمپرسنج: "+ammeters.map(x=>x.reading.toFixed(3)+" A").join("، "):"")+(voltmeters.length?" | ولت‌سنج (مدل ساده): "+voltmeters.map(x=>x.reading.toFixed(2)+" V").join("، "):"");$("status").textContent=path&&!switchOpen?"مدار بسته است؛ اندازه‌گیری‌ها بر پایه مدل سادهٔ مدار سری نمایش داده می‌شوند.": "برای محاسبه مدار، منبع و مصرف‌کننده را با سیم به هم وصل کنید و کلید را ببندید."}
+function simulate(){if(discipline==="physics"){
+const source=items.find(i=>i.id==="battery"||i.id==="cell"),voltage=Math.max(0,Number(source?.value)||0);
+const terminal=uid=>uid+":L";
+const parent=new Map();
+const find=x=>{if(!parent.has(x))parent.set(x,x);let p=parent.get(x);if(p!==x){p=find(p);parent.set(x,p)}return p};
+const unite=(a,b)=>{a=find(a);b=find(b);if(a!==b)parent.set(a,b)};
+items.forEach(i=>{if(["battery","cell","lamp","resistor","rheostat","switch","ammeter","voltmeter","multimeter"].includes(i.id)){find(i.uid+":L");find(i.uid+":R")}});
+wires.forEach(w=>unite(w.a,w.b));
+items.filter(i=>i.id==="switch"&&i.closed).forEach(i=>unite(i.uid+":L",i.uid+":R"));
+const edges=[];
+items.forEach(i=>{
+ if(["lamp","resistor","rheostat"].includes(i.id))edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:Math.max(.1,Number(i.value)||1),kind:"load"});
+ if(i.id==="ammeter"||i.id==="multimeter")edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:.001,kind:"ammeter"});
+ if(i.id==="voltmeter")edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:1000000,kind:"voltmeter"});
+});
+const pPlus=source?find(source.uid+":L"):null,pMinus=source?find(source.uid+":R"):null;
+let nodes=[...new Set(edges.flatMap(e=>[e.a,e.b]))];
+if(pPlus!==null){nodes.push(pPlus,pMinus);nodes=[...new Set(nodes)]}
+let potentials=new Map(),solved=false,shorted=!!source&&pPlus===pMinus;
+if(source&&!shorted&&nodes.length){
+ const unknown=nodes.filter(n=>n!==pPlus&&n!==pMinus),idx=new Map(unknown.map((n,i)=>[n,i]));
+ const A=unknown.map(()=>unknown.map(()=>0)),B=unknown.map(()=>0);
+ edges.forEach(e=>{
+  if(e.a===e.b)return;
+  const g=1/e.r,ia=idx.get(e.a),ib=idx.get(e.b);
+  if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else B[ia]+=g*(e.a===pPlus?voltage:0)}
+  if(ib!==undefined){A[ib][ib]+=g;if(ia!==undefined)A[ib][ia]-=g;else B[ib]+=g*(e.b===pPlus?voltage:0)}
+ });
+ let valid=true;
+ for(let c=0;c<unknown.length;c++){
+  let pivot=c;for(let r=c+1;r<unknown.length;r++)if(Math.abs(A[r][c])>Math.abs(A[pivot][c]))pivot=r;
+  if(Math.abs(A[pivot]?.[c]||0)<1e-12){valid=false;break}
+  [A[c],A[pivot]]=[A[pivot],A[c]];[B[c],B[pivot]]=[B[pivot],B[c]];
+  const d=A[c][c];for(let j=c;j<unknown.length;j++)A[c][j]/=d;B[c]/=d;
+  for(let r=0;r<unknown.length;r++){if(r===c)continue;const k=A[r][c];if(!k)continue;for(let j=c;j<unknown.length;j++)A[r][j]-=k*A[c][j];B[r]-=k*B[c]}
+ }
+ if(valid){potentials.set(pPlus,voltage);potentials.set(pMinus,0);unknown.forEach((n,i)=>potentials.set(n,B[i]));solved=true}
+}
+let sourceCurrent=0;
+edges.forEach(e=>{
+ const va=potentials.get(e.a),vb=potentials.get(e.b);
+ e.current=solved&&va!==undefined&&vb!==undefined?(va-vb)/e.r:0;
+ e.drop=solved&&va!==undefined&&vb!==undefined?va-vb:0;
+ if(e.a===pPlus)sourceCurrent+=e.current;else if(e.b===pPlus)sourceCurrent-=e.current;
+ if(e.kind==="load"){e.it.readingCurrent=Math.abs(e.current);e.it.readingVoltage=Math.abs(e.drop)}
+ if(e.kind==="ammeter")e.it.reading=Math.abs(e.current);
+ if(e.kind==="voltmeter")e.it.reading=Math.abs(e.drop);
+});
+const loadEdges=edges.filter(e=>e.kind==="load"),validLoads=loadEdges.filter(e=>Math.abs(e.current)>1e-9);
+const equivalent=solved&&Math.abs(sourceCurrent)>1e-9?voltage/Math.abs(sourceCurrent):null;
+const fmt=n=>Number(n||0).toFixed(3);
+const rows=loadEdges.map(e=>{const d=catalog().find(x=>x[0]===e.it.id);return (d?.[1]||e.it.id)+": "+fmt(e.readingVoltage)+" V، "+fmt(e.readingCurrent)+" A"});
+const meters=items.filter(x=>x.id==="ammeter"||x.id==="voltmeter"||x.id==="multimeter");
+meters.forEach(m=>{if(m.id==="multimeter")m.reading=edges.find(e=>e.it===m)?.current||0});
+const magnets=items.filter(x=>x.id==="magnet"||x.id==="horseshoe");
+if(magnets.length&&has("compass"))$("readout").textContent="مغناطیس: قطب‌نما در حضور آهنربا جهت میدان را نشان می‌دهد؛ تعداد آهنربا: "+magnets.length;
+else if(!source)$("readout").textContent="برای تحلیل مدار، باتری یا پیل را به مدار اضافه کنید.";
+else if(shorted)$("readout").textContent="خطا: دو پایانهٔ منبع به هم اتصال کوتاه شده‌اند؛ مدار را اصلاح کنید.";
+else if(!solved||!validLoads.length)$("readout").textContent="مدار کاملِ دارای مصرف‌کننده تشکیل نشده است؛ سیم‌ها، کلید و مصرف‌کننده را بررسی کنید.";
+else $("readout").textContent="مدار DC | ولتاژ منبع: "+fmt(voltage)+" V | جریان کل: "+fmt(Math.abs(sourceCurrent))+" A | مقاومت معادل: "+fmt(equivalent)+" Ω | "+rows.join(" | ");
+$("status").textContent=solved&&validLoads.length?"تحلیل گره‌ای مدار انجام شد؛ جریان و افت ولتاژ هر شاخه محاسبه شده است.":"برای تحلیل، منبع و مصرف‌کننده‌ها را با سیم متصل کنید و کلیدها را ببندید.";
+}
 else if(discipline==="chemistry"){$("readout").textContent=experimentResult||"مدل شیمی: یک آزمایش را انتخاب و مرحله آن را اجرا کنید.";$("status").textContent="نتایج بر اساس مدل آموزشی و فرض‌های ساده‌شده نمایش داده می‌شوند."}
 else{let m=items.find(x=>x.id==="microscope");$("readout").textContent=experimentResult||"زیست‌شناسی: بزرگ‌نمایی میکروسکوپ "+(m?.value||400)+"×";$("status").textContent="مدل‌های مشاهده‌ای آموزشی؛ نه ابزار تشخیص پزشکی."}}
+
 function loadExperiment(i){items=[];wires=[];selected=null;let ex=experiments[discipline][i];activeExperiment=ex;experimentProgress=0;experimentResult="";activeKit=ex.kit.slice();renderParts();$("sceneTitle").textContent=(discipline==="physics"?"فیزیک":discipline==="chemistry"?"شیمی":"زیست‌شناسی")+" › "+ex.name;$("sceneHint").textContent="وسایل موردنیاز در سینی سمت راست آماده‌اند؛ آن‌ها را روی میز بکشید.";renderStage();renderProps();renderExperimentActions();$("status").textContent="تجهیزات آزمایش در سینی آماده‌اند.";simulate()}
 document.querySelectorAll("[data-discipline]").forEach(b=>b.onclick=()=>{discipline=b.dataset.discipline;document.querySelectorAll("[data-discipline]").forEach(x=>x.classList.toggle("active",x===b));items=[];wires=[];selected=null;activeKit=[];activeExperiment=null;experimentProgress=0;experimentResult="";renderExperimentActions();renderTree();renderParts();renderExperiments();renderStage();renderProps();$("sceneTitle").textContent=discipline==="physics"?"فیزیک › صفحهٔ کار":discipline==="chemistry"?"شیمی › صفحهٔ کار":"زیست‌شناسی › صفحهٔ کار";simulate()});
 $("stage").addEventListener("dragover",e=>e.preventDefault());$("stage").addEventListener("drop",e=>{e.preventDefault();let id=e.dataTransfer.getData("part");if(!id)return;let r=$("stage").getBoundingClientRect();addPart(id,(e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*700/r.height)});
