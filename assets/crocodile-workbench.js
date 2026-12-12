@@ -73,8 +73,8 @@ if(source&&!shorted&&nodes.length){
  edges.forEach(e=>{
   if(e.a===e.b)return;
   const g=1/e.r,ia=idx.get(e.a),ib=idx.get(e.b);
-  if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else B[ia]+=g*(e.a===pPlus?voltage:0)}
-  if(ib!==undefined){A[ib][ib]+=g;if(ia!==undefined)A[ib][ia]-=g;else B[ib]+=g*(e.b===pPlus?voltage:0)}
+  if(ia!==undefined){A[ia][ia]+=g;if(ib!==undefined)A[ia][ib]-=g;else B[ia]+=g*(e.b===pPlus?voltage:0)}
+  if(ib!==undefined){A[ib][ib]+=g;if(ia!==undefined)A[ib][ia]-=g;else B[ib]+=g*(e.a===pPlus?voltage:0)}
  });
  let valid=true;
  for(let c=0;c<unknown.length;c++){
