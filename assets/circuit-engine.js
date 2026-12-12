@@ -8,11 +8,11 @@ wires.forEach(w=>unite(w.a,w.b));items.filter(i=>i.id==="switch"&&i.closed).forE
 const edges=[];items.forEach(i=>{
 if(["lamp","resistor","rheostat"].includes(i.id))edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:Math.max(.1,Number(i.value)||1),kind:"load"});
 if(i.id==="ammeter"||i.id==="multimeter")edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:.001,kind:"ammeter"});
-if(i.id==="voltmeter")edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:1000000,kind:"voltmeter"});
+
 });
 const pPlus=source?find(source.uid+":L"):null,pMinus=source?find(source.uid+":R"):null,reachable=new Set(pPlus===null?[]:[pPlus]);let walk=true;
 while(walk){walk=false;edges.forEach(e=>{if(reachable.has(e.a)&&!reachable.has(e.b)){reachable.add(e.b);walk=true}if(reachable.has(e.b)&&!reachable.has(e.a)){reachable.add(e.a);walk=true}})}
-let nodes=edges.filter(e=>reachable.has(e.a)||reachable.has(e.b)).flatMap(e=>[e.a,e.b]).filter(n=>reachable.has(n));
+const probeNodes=items.filter(i=>i.id==="voltmeter").flatMap(i=>[i.probeA,i.probeB].filter(Boolean).map(p=>find(p)));\nlet nodes=edges.filter(e=>reachable.has(e.a)||reachable.has(e.b)).flatMap(e=>[e.a,e.b]).filter(n=>reachable.has(n));nodes.push(...probeNodes.filter(n=>reachable.has(n)));
 if(pPlus!==null){nodes.push(pPlus);if(reachable.has(pMinus))nodes.push(pMinus);nodes=[...new Set(nodes)]}
 const potentials=new Map();let solved=false;const shorted=!!source&&pPlus===pMinus;
 if(source&&!shorted&&reachable.has(pMinus)&&nodes.length){
@@ -28,8 +28,8 @@ if(valid){potentials.set(pPlus,voltage);potentials.set(pMinus,0);unknown.forEach
 let sourceCurrent=0;edges.forEach(e=>{const va=potentials.get(e.a),vb=potentials.get(e.b);e.current=solved&&va!==undefined&&vb!==undefined?(va-vb)/e.r:0;e.drop=solved&&va!==undefined&&vb!==undefined?va-vb:0;
 if(e.a===pPlus)sourceCurrent+=e.current;else if(e.b===pPlus)sourceCurrent-=e.current;
 if(e.kind==="load"){e.it.readingCurrent=Math.abs(e.current);e.it.readingVoltage=Math.abs(e.drop)}
-if(e.kind==="ammeter")e.it.reading=Math.abs(e.current);if(e.kind==="voltmeter")e.it.reading=Math.abs(e.drop)});
-const loadEdges=edges.filter(e=>e.kind==="load"),validLoads=loadEdges.filter(e=>Math.abs(e.current)>1e-9),equivalent=solved&&Math.abs(sourceCurrent)>1e-9?voltage/Math.abs(sourceCurrent):null;
+if(e.kind==="ammeter")e.it.reading=Math.abs(e.current)});
+items.filter(i=>i.id==="voltmeter").forEach(m=>{const a=m.probeA?find(m.probeA):null,b=m.probeB?find(m.probeB):null,va=a!==null?potentials.get(a):undefined,vb=b!==null?potentials.get(b):undefined;m.reading=solved&&va!==undefined&&vb!==undefined?Math.abs(va-vb):null});\nconst loadEdges=edges.filter(e=>e.kind==="load"),validLoads=loadEdges.filter(e=>Math.abs(e.current)>1e-9),equivalent=solved&&Math.abs(sourceCurrent)>1e-9?voltage/Math.abs(sourceCurrent):null;
 return {source,voltage,edges,solved,shorted,sourceCurrent,loadEdges,validLoads,equivalent};
 }
 const api={solve};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.FrahooshCircuitEngine=api;
