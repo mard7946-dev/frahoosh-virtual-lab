@@ -64,8 +64,10 @@ items.forEach(i=>{
  if(i.id==="voltmeter")edges.push({it:i,a:find(i.uid+":L"),b:find(i.uid+":R"),r:1000000,kind:"voltmeter"});
 });
 const pPlus=source?find(source.uid+":L"):null,pMinus=source?find(source.uid+":R"):null;
-let nodes=[...new Set(edges.flatMap(e=>[e.a,e.b]))];
-if(pPlus!==null){nodes.push(pPlus,pMinus);nodes=[...new Set(nodes)]}
+let reachable=new Set(pPlus===null?[]:[pPlus]),walk=true;
+while(walk){walk=false;edges.forEach(e=>{if(reachable.has(e.a)&&!reachable.has(e.b)){reachable.add(e.b);walk=true}if(reachable.has(e.b)&&!reachable.has(e.a)){reachable.add(e.a);walk=true}})}
+let nodes=edges.filter(e=>reachable.has(e.a)||reachable.has(e.b)).flatMap(e=>[e.a,e.b]).filter(n=>reachable.has(n));
+if(pPlus!==null){nodes.push(pPlus);if(reachable.has(pMinus))nodes.push(pMinus);nodes=[...new Set(nodes)]}
 let potentials=new Map(),solved=false,shorted=!!source&&pPlus===pMinus;
 if(source&&!shorted&&nodes.length){
  const unknown=nodes.filter(n=>n!==pPlus&&n!==pMinus),idx=new Map(unknown.map((n,i)=>[n,i]));
