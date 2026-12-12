@@ -48,6 +48,17 @@ else if(discipline==="biology"&&name.includes("میکروسکوپ")){experimentP
 else if(discipline==="biology"){experimentProgress++;experimentResult="مدل مشاهده زیستی آماده است؛ اجزای نمونه را انتخاب کنید و توضیحات آن‌ها را در پنل ویژگی‌ها بررسی کنید.";experimentProgress=0}
 else{experimentProgress++;experimentResult="مرحله مدل اجرا شد. مقادیر ابزارها را تغییر دهید و نتیجه را دوباره بررسی کنید.";experimentProgress=0}
 renderExperimentActions();simulate()}
+function renderCircuitDashboard(data){
+ const host=$("circuitDashboard"),metrics=$("circuitMetrics"),chart=$("circuitChart");
+ if(!host||!metrics||!chart)return;
+ host.style.display=discipline==="physics"?"block":"none";
+ if(discipline!=="physics")return;
+ if(!data||!data.solved||!data.loads.length){metrics.innerHTML='<span>برای مشاهده نمودار، باتری و دست‌کم یک مصرف‌کننده را به‌صورت مدار بسته متصل کنید.</span>';chart.innerHTML="";return}
+ const fmt=n=>Number(n||0).toFixed(3);
+ metrics.innerHTML='<div class="metric-card">ولتاژ منبع<b>'+fmt(data.voltage)+' V</b></div><div class="metric-card">جریان کل<b>'+fmt(data.current)+' A</b></div><div class="metric-card">مقاومت معادل<b>'+fmt(data.resistance)+' Ω</b></div><div class="metric-card">تعداد شاخه/بار<b>'+data.loads.length+'</b></div>';
+ const maxV=Math.max(.001,...data.loads.map(e=>e.readingVoltage)),maxI=Math.max(.001,...data.loads.map(e=>e.readingCurrent));
+ chart.innerHTML=data.loads.map(e=>{const d=catalog().find(x=>x[0]===e.it.id),v=Math.max(2,e.readingVoltage/maxV*40),i=Math.max(2,e.readingCurrent/maxI*40);return '<div class="branch-bar"><div class="bars"><i style="height:'+v+'px" title="'+fmt(e.readingVoltage)+' V"></i><i class="current" style="height:'+i+'px" title="'+fmt(e.readingCurrent)+' A"></i></div><small>'+(d?.[1]||e.it.id)+'</small></div>'}).join("")+'<span class="chart-legend">■ ولتاژ &nbsp; ■ جریان</span>';
+}
 function simulate(){if(discipline==="physics"){
 const source=items.find(i=>i.id==="battery"||i.id==="cell"),voltage=Math.max(0,Number(source?.value)||0);
 const terminal=uid=>uid+":L";
@@ -110,10 +121,12 @@ else if(!source)$("readout").textContent="برای تحلیل مدار، بات�
 else if(shorted)$("readout").textContent="خطا: دو پایانهٔ منبع به هم اتصال کوتاه شده‌اند؛ مدار را اصلاح کنید.";
 else if(!solved||!validLoads.length)$("readout").textContent="مدار کاملِ دارای مصرف‌کننده تشکیل نشده است؛ سیم‌ها، کلید و مصرف‌کننده را بررسی کنید.";
 else $("readout").textContent="مدار DC | ولتاژ منبع: "+fmt(voltage)+" V | جریان کل: "+fmt(Math.abs(sourceCurrent))+" A | مقاومت معادل: "+fmt(equivalent)+" Ω | "+rows.join(" | ");
+renderCircuitDashboard({solved:solved&&validLoads.length>0,voltage,current:Math.abs(sourceCurrent),resistance:equivalent,loads:loadEdges});
+if(selected)renderProps();
 $("status").textContent=solved&&validLoads.length?"تحلیل گره‌ای مدار انجام شد؛ جریان و افت ولتاژ هر شاخه محاسبه شده است.":"برای تحلیل، منبع و مصرف‌کننده‌ها را با سیم متصل کنید و کلیدها را ببندید.";
 }
-else if(discipline==="chemistry"){$("readout").textContent=experimentResult||"مدل شیمی: یک آزمایش را انتخاب و مرحله آن را اجرا کنید.";$("status").textContent="نتایج بر اساس مدل آموزشی و فرض‌های ساده‌شده نمایش داده می‌شوند."}
-else{let m=items.find(x=>x.id==="microscope");$("readout").textContent=experimentResult||"زیست‌شناسی: بزرگ‌نمایی میکروسکوپ "+(m?.value||400)+"×";$("status").textContent="مدل‌های مشاهده‌ای آموزشی؛ نه ابزار تشخیص پزشکی."}}
+else if(discipline==="chemistry"){renderCircuitDashboard(null);$("readout").textContent=experimentResult||"مدل شیمی: یک آزمایش را انتخاب و مرحله آن را اجرا کنید.";$("status").textContent="نتایج بر اساس مدل آموزشی و فرض‌های ساده‌شده نمایش داده می‌شوند."}
+else{renderCircuitDashboard(null);let m=items.find(x=>x.id==="microscope");$("readout").textContent=experimentResult||"زیست‌شناسی: بزرگ‌نمایی میکروسکوپ "+(m?.value||400)+"×";$("status").textContent="مدل‌های مشاهده‌ای آموزشی؛ نه ابزار تشخیص پزشکی."}}
 
 function loadExperiment(i){items=[];wires=[];selected=null;let ex=experiments[discipline][i];activeExperiment=ex;experimentProgress=0;experimentResult="";activeKit=ex.kit.slice();renderParts();$("sceneTitle").textContent=(discipline==="physics"?"فیزیک":discipline==="chemistry"?"شیمی":"زیست‌شناسی")+" › "+ex.name;$("sceneHint").textContent="وسایل موردنیاز در سینی سمت راست آماده‌اند؛ آن‌ها را روی میز بکشید.";renderStage();renderProps();renderExperimentActions();$("status").textContent="تجهیزات آزمایش در سینی آماده‌اند.";simulate()}
 document.querySelectorAll("[data-discipline]").forEach(b=>b.onclick=()=>{discipline=b.dataset.discipline;document.querySelectorAll("[data-discipline]").forEach(x=>x.classList.toggle("active",x===b));items=[];wires=[];selected=null;activeKit=[];activeExperiment=null;experimentProgress=0;experimentResult="";renderExperimentActions();renderTree();renderParts();renderExperiments();renderStage();renderProps();$("sceneTitle").textContent=discipline==="physics"?"فیزیک › صفحهٔ کار":discipline==="chemistry"?"شیمی › صفحهٔ کار":"زیست‌شناسی › صفحهٔ کار";simulate()});
