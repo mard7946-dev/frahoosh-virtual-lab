@@ -45,12 +45,25 @@ test('ammeter in series reports the circuit current',()=>{
  const items=[battery,meter,load],wires=[wire('B:L','M:L'),wire('M:R','L:L'),wire('L:R','B:R')],r=solve(items,wires);
  assert.equal(r.solved,true);near(meter.reading,6/10.001,1e-6);near(load.readingCurrent,meter.reading,1e-6);
 });
-test('voltmeter connected across a load reports its terminal voltage',()=>{
+test('voltmeter probes measure the potential difference between selected nodes',()=>{
  const battery=item('B','battery',6),load=item('L','resistor',10),meter=item('V','voltmeter');
- const items=[battery,load,meter],wires=[wire('B:L','L:L'),wire('B:L','V:L'),wire('L:R','B:R'),wire('V:R','B:R')],r=solve(items,wires);
+ meter.probeA='L:L';meter.probeB='L:R';
+ const items=[battery,load,meter],wires=[wire('B:L','L:L'),wire('L:R','B:R')],r=solve(items,wires);
  assert.equal(r.solved,true);near(meter.reading,6,1e-4);
 });
 test('unconnected source and load are not falsely treated as a solved circuit',()=>{
  const battery=item('B','battery',6),load=item('L','lamp',10),r=solve([battery,load],[]);
  assert.equal(r.solved,false);near(load.readingCurrent||0,0);
+});
+
+test('ammeter refuses a parallel placement that is not in series',()=>{
+ const battery=item('B','battery',6),load=item('L','resistor',10),meter=item('M','ammeter');
+ const items=[battery,load,meter],wires=[wire('B:L','L:L'),wire('B:L','M:L'),wire('L:R','B:R'),wire('M:R','B:R')],r=solve(items,wires);
+ assert.equal(r.solved,true);assert.equal(meter.reading,null);
+});
+test('changing rheostat resistance changes current on the next solve',()=>{
+ const battery=item('B','battery',6),rheostat=item('RH','rheostat',20);
+ const items=[battery,rheostat],wires=[wire('B:L','RH:L'),wire('RH:R','B:R')];
+ let result=solve(items,wires);near(Math.abs(result.sourceCurrent),.3);
+ rheostat.value=30;result=solve(items,wires);near(Math.abs(result.sourceCurrent),.2);
 });
