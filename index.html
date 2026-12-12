@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<title>آزمایشگاه مجازی فراهوش نوین</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1726;--panel:#13263b;--panel2:#1a334d;--line:#29445f;--text:#edf5ff;--muted:#a9bfd3;--cyan:#54d6d0;--gold:#ffc76a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#1d3d58 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:26px 5vw 20px;border-bottom:1px solid var(--line);background:#0c1b2bdc}
+header small{color:var(--cyan)}h1{font-size:clamp(1.45rem,4vw,2.5rem);margin:5px 0}header p{color:var(--muted);margin:0}
+main{width:min(1200px,94vw);margin:28px auto}.panel{background:linear-gradient(145deg,#172e45,#102238);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 14px 35px #0003}
+h2,h3{margin-top:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;color:#c5d7e7;font-size:.9rem;margin-bottom:5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1c2d;color:var(--text);font:inherit}
+button{border:0;border-radius:10px;padding:11px 18px;background:var(--cyan);color:#06212b;font:inherit;font-weight:bold;cursor:pointer}button.secondary{background:#28445e;color:var(--text);border:1px solid #3b5b78}
+button:disabled{opacity:.5;cursor:not-allowed}.grade{padding:16px;border:1px solid var(--line);border-radius:14px;background:#10243a;cursor:pointer}.grade:hover,.grade.active{border-color:var(--cyan);background:#17364b}.grade strong{display:block;font-size:1.1rem}.tag{display:inline-block;color:var(--gold);font-size:.8rem}
+#workspace{display:grid;grid-template-columns:260px 1fr;gap:16px}.shelf{background:#0c1d2d;border:1px solid var(--line);border-radius:14px;padding:14px}.tool{padding:10px;margin:8px 0;border:1px solid #36536d;border-radius:10px;background:#1b354d;cursor:grab}.tool:active{cursor:grabbing}.bench{min-height:300px;border:2px dashed #52718b;border-radius:14px;padding:16px;background:linear-gradient(#18314a,#10243a)}.bench.over{border-color:var(--cyan);background:#16394a}.placed{display:inline-flex;gap:8px;align-items:center;padding:9px 12px;margin:6px;background:#264761;border-radius:10px;border:1px solid #52718b}.placed button{padding:2px 8px;background:#744d45;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hidden{display:none}.note{font-size:.85rem;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right}footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:760px){#workspace{grid-template-columns:1fr}.shelf{order:2}}
+</style>
+</head>
+<body>
+<header><small>یادگیری هوشمند · تجربه‌محور · پژوهش‌محور</small><h1>آزمایشگاه مجازی فراهوش نوین</h1><p>به آزمایشگاه مجازی استاد حسن مردانه جهان تیغ در فراهوش نوین خوش آمدید.</p></header>
+<main>
+<section class="panel" id="identity">
+<h2>ورود به محیط آزمایشگاه</h2><p class="muted">این اطلاعات فقط برای ثبت گزارش فعالیت آزمایشگاهی استفاده می‌شود و ورود به حساب کاربری نیست.</p>
+<div class="grid">
+<div><label for="student">لطفا نام و نام خانوادگی خود را وارد کنید.</label><input id="student" autocomplete="name"></div>
+<div><label for="teacher">نام دبیر آزمایشگاه و یا علوم خود را وارد کنید</label><input id="teacher"></div>
+<div><label for="school">نام دبیرستان محل تحصیل خود را وارد کنید</label><input id="school"></div>
+</div><div class="actions"><button id="enter">ورود به آزمایشگاه</button></div>
+</section>
+<section class="panel hidden" id="catalog">
+<h2>انتخاب مقطع و پایه</h2><h3>متوسطهٔ اول</h3><div class="grid" id="middle"></div>
+<h3 style="margin-top:22px">متوسطهٔ دوم</h3><div class="grid" id="high"></div>
+</section>
+<section class="panel hidden" id="lab">
+<div class="grid"><div><span class="tag" id="level"></span><h2 id="experimentTitle">میز کار آزمایشگاه</h2><p class="muted" id="experimentDesc">ابزارها را از قفسه انتخاب کنید و به میز کار بکشید.</p></div><div><label for="experiment">موضوع آزمایش</label><select id="experiment"></select></div></div>
+<div id="workspace">
+<aside class="shelf"><h3>قفسهٔ ابزارها</h3><p class="note">ابزار مورد نیاز را بکشید یا لمس کنید تا به میز اضافه شود.</p><div id="tools"></div></aside>
+<div><h3>میز کار و چیدمان آزمایش</h3><div class="bench" id="bench"><span class="muted" id="empty">ابزارها را اینجا قرار دهید.</span></div>
+<div class="actions"><button id="timerStart" class="secondary">شروع زمان‌سنج</button><button id="timerStop" class="secondary">توقف زمان‌سنج</button><button id="clear" class="secondary">پاک‌کردن میز</button></div><p id="timer" class="tag">زمان سپری‌شده: ۰ ثانیه</p>
+</div></div>
+<div class="panel" style="margin-top:18px;background:#0d2032"><h3>دفتر ثبت مشاهدات</h3><div class="grid"><div><label for="measurement">مقدار اندازه‌گیری‌شده</label><input id="measurement" placeholder="مثلاً ۲٫۵"></div><div><label for="unit">یکا</label><input id="unit" placeholder="مثلاً متر یا ثانیه"></div><div><label for="observation">مشاهده و توضیح</label><input id="observation" placeholder="چه چیزی مشاهده کردید؟"></div></div><div class="actions"><button id="record">ثبت در جدول</button><button id="report" class="secondary">دریافت گزارش آزمایش</button></div><table><thead><tr><th>ردیف</th><th>اندازه‌گیری</th><th>یکا</th><th>مشاهده</th></tr></thead><tbody id="records"></tbody></table></div>
+</section>
+</main><footer>آزمایشگاه مجازی فراهوش نوین · محیط یادگیری و کاوش علمی</footer>
+<script>
+const topics={
+7:["اندازه‌گیری و ابزارهای سنجش","نیرو و حرکت","انرژی و تبدیل‌های آن","دما و انتقال گرما"],
+8:["فشار در مایعات و گازها","نیروها و ماشین‌های ساده","نور و بازتاب","صوت و ویژگی‌های آن"],
+9:["حرکت و نمودارهای حرکت","نیرو و برهم‌کنش","فشار و کاربردهای آن","ماشین‌ها و انتقال نیرو"],
+10:["فیزیک و اندازه‌گیری","کار، انرژی و توان","ویژگی‌های فیزیکی مواد","دما و گرما"],
+11:["الکتریسیتهٔ ساکن","جریان الکتریکی و مدارهای جریان مستقیم","مغناطیس","القای الکترومغناطیسی و جریان متناوب"],
+12:["حرکت بر خط راست","دینامیک و حرکت دایره‌ای","نوسان و موج","برهم‌کنش‌های موج","فیزیک اتمی و هسته‌ای"]
+};
+const apparatus=["خط‌کش مدرج","ترازو","زمان‌سنج","نیروسنج","استوانهٔ مدرج","دماسنج","فنر","وزنه","سطح شیب‌دار","لامپ و باتری","کلید و سیم رابط","آینه","منشور","ظرف آب"];
+let identity={},selected=7,elapsed=0,tick=null,rows=[];
+const $=id=>document.getElementById(id);
+function makeGrade(n){let div=document.createElement("div");div.className="grade";div.innerHTML='<span class="tag">'+(n<10?"متوسطهٔ اول":"متوسطهٔ دوم")+'</span><strong>پایهٔ '+["","", "","", "","", "", "هفتم","هشتم","نهم","دهم","یازدهم","دوازدهم"][n]+'</strong><span class="muted">'+(n<10?"علوم":"فیزیک")+'</span>';div.onclick=()=>chooseGrade(n,div);return div}
+for(let n=7;n<=9;n++)$("middle").append(makeGrade(n));for(let n=10;n<=12;n++)$("high").append(makeGrade(n));
+$("enter").onclick=()=>{identity={student:$("student").value.trim(),teacher:$("teacher").value.trim(),school:$("school").value.trim()};if(Object.values(identity).some(v=>!v)){alert("لطفاً هر سه بخش اطلاعات را تکمیل کنید.");return}$("identity").classList.add("hidden");$("catalog").classList.remove("hidden")};
+function chooseGrade(n,el){selected=n;document.querySelectorAll(".grade").forEach(x=>x.classList.remove("active"));el.classList.add("active");$("lab").classList.remove("hidden");$("level").textContent=n<10?"علوم · متوسطهٔ اول":"فیزیک · متوسطهٔ دوم";let sel=$("experiment");sel.innerHTML="";topics[n].forEach((t,i)=>{let o=document.createElement("option");o.value=i;o.textContent="موضوع "+(i+1)+" · "+t;sel.append(o)});setExperiment()}
+function setExperiment(){let title=topics[selected][+$("experiment").value||0];$("experimentTitle").textContent=title;$("experimentDesc").textContent="موضوع انتخاب‌شده: "+title+"؛ ابزارهای مناسب را انتخاب و چیدمان آزمایش را طراحی کنید."}
+$("experiment").onchange=setExperiment;
+apparatus.forEach((name,i)=>{let d=document.createElement("div");d.className="tool";d.draggable=true;d.textContent="＋ "+name;d.dataset.name=name;d.ondragstart=e=>e.dataTransfer.setData("text/plain",name);d.onclick=()=>place(name);$("tools").append(d)});
+function place(name){$("empty").classList.add("hidden");let p=document.createElement("span");p.className="placed";p.textContent=name;let b=document.createElement("button");b.textContent="×";b.title="حذف ابزار";b.onclick=()=>p.remove();p.append(b);$("bench").append(p)}
+$("bench").ondragover=e=>{e.preventDefault();$("bench").classList.add("over")};$("bench").ondragleave=()=>$("bench").classList.remove("over");$("bench").ondrop=e=>{e.preventDefault();$("bench").classList.remove("over");place(e.dataTransfer.getData("text/plain"))};
+$("clear").onclick=()=>{$("bench").querySelectorAll(".placed").forEach(x=>x.remove());$("empty").classList.remove("hidden")};
+function showTimer(){$("timer").textContent="زمان سپری‌شده: "+elapsed+" ثانیه"}
+$("timerStart").onclick=()=>{if(tick)return;tick=setInterval(()=>{elapsed++;showTimer()},1000)};
+$("timerStop").onclick=()=>{clearInterval(tick);tick=null};
+$("record").onclick=()=>{let m=$("measurement").value.trim(),u=$("unit").value.trim(),o=$("observation").value.trim();if(!m&&!o){alert("ابتدا یک اندازه‌گیری یا مشاهده وارد کنید.");return}rows.push({m,u,o});let tr=document.createElement("tr");[rows.length,m,u,o].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});$("records").append(tr);$("measurement").value="";$("unit").value="";$("observation").value=""};
+$("report").onclick=()=>{let title=topics[selected][+$("experiment").value||0],tools=[...$("bench").querySelectorAll(".placed")].map(x=>x.firstChild.textContent).join("، ");let report="گزارش آزمایشگاه مجازی فراهوش نوین\nنام دانش‌آموز: "+identity.student+"\nدبیر: "+identity.teacher+"\nمدرسه: "+identity.school+"\nپایه: "+selected+"\nموضوع: "+title+"\nابزارهای انتخاب‌شده: "+tools+"\nزمان ثبت‌شده: "+elapsed+" ثانیه\n\n"+rows.map((r,i)=>(i+1)+") "+r.m+" "+r.u+" — "+r.o).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));a.download="gozaresh-azmayesh.txt";a.click();URL.revokeObjectURL(a.href)};
+</script></body></html>
