@@ -59,7 +59,7 @@ function renderCircuitDashboard(data){
  const maxV=Math.max(.001,...data.loads.map(e=>e.readingVoltage)),maxI=Math.max(.001,...data.loads.map(e=>e.readingCurrent));
  chart.innerHTML=data.loads.map(e=>{const d=catalog().find(x=>x[0]===e.it.id),v=Math.max(2,e.readingVoltage/maxV*40),i=Math.max(2,e.readingCurrent/maxI*40);return '<div class="branch-bar"><div class="bars"><i style="height:'+v+'px" title="'+fmt(e.readingVoltage)+' V"></i><i class="current" style="height:'+i+'px" title="'+fmt(e.readingCurrent)+' A"></i></div><small>'+(d?.[1]||e.it.id)+'</small></div>'}).join("")+'<span class="chart-legend">■ ولتاژ &nbsp; ■ جریان</span>';
 }
-function simulate(){if(discipline==="physics"){
+function simulate(){if(discipline==="physics"){renderCircuitDashboard(null);
 const source=items.find(i=>i.id==="battery"||i.id==="cell"),voltage=Math.max(0,Number(source?.value)||0);
 const terminal=uid=>uid+":L";
 const parent=new Map();
