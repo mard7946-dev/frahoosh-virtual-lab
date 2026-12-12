@@ -11,7 +11,7 @@ function readLiteral(name, nextName) {
   const valueStart = source.indexOf('=', start) + 1;
   const marker = nextName === "el" ? "\\nfunction el(" : ";\\nconst " + nextName;
   const end = source.indexOf(marker, valueStart);
-  return vm.runInNewContext('(' + source.slice(valueStart, end) + ')');
+  assert.notEqual(end, -1, name + ' declaration terminates');\n  const literal = source.slice(valueStart, end).replace(/;\\s*$/, '');\n  return vm.runInNewContext('(' + literal + ')');
 }
 
 const definitions = readLiteral('definitions', 'groups');
