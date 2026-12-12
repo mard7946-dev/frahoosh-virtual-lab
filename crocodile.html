@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمایشگاه جامع علوم فراهوش نوین</title><link rel="stylesheet" href="assets/crocodile-workbench.css"></head>
+<body>
+<header class="menubar"><div class="brand">فراهوش نوین <b>آزمایشگاه مجازی</b></div><nav><button data-menu="file">پرونده</button><button data-menu="edit">ویرایش</button><button data-menu="view">نمایش</button><button data-menu="scene">صحنه</button><button data-menu="help">راهنما</button></nav><div class="menu-right">محیط شبیه‌سازی آموزشی</div></header>
+<div class="toolbar"><button id="newScene">صحنهٔ جدید</button><button id="run">▶ اجرا</button><button id="pause">Ⅱ مکث</button><button id="reset">↺ بازنشانی</button><span class="sep"></span><button id="delete">حذف انتخاب‌شده</button><button id="zoomIn">بزرگ‌نمایی +</button><button id="zoomOut">−</button><span class="status" id="status">آمادهٔ آزمایش</span></div>
+<div class="disciplinebar"><button class="active" data-discipline="physics">فیزیک</button><button data-discipline="chemistry">شیمی</button><button data-discipline="biology">زیست‌شناسی</button><span>آزمایشگاه جامع علوم فراهوش نوین</span></div>
+<main class="layout">
+<aside class="left">
+<section class="pane contents"><h3>محتویات آزمایشگاه</h3><div class="tree" id="tree"></div></section>
+<section class="pane properties"><h3>ویژگی‌ها</h3><div id="properties"><p class="muted">برای دیدن ویژگی‌ها، یک وسیله را انتخاب کنید.</p></div></section>
+<section class="pane notes"><h3>یادداشت آزمایش</h3><textarea id="notes" placeholder="فرضیه و مشاهدات خود را بنویسید..."></textarea></section>
+</aside>
+<section class="center">
+<div class="scene-head"><b id="sceneTitle">فیزیک › مدار الکتریکی</b><span id="sceneHint">ابزار را از کتابخانه به صفحه بکشید؛ برای اتصال، پایانه‌ها را انتخاب کنید.</span></div>
+<div class="stage-wrap"><svg id="stage" viewBox="0 0 1200 700" aria-label="صفحهٔ آزمایش"></svg><div class="empty-hint" id="emptyHint">صفحهٔ آزمایش خالی است<br><small>از کتابخانهٔ پایین، ابزارها را اضافه کنید.</small></div></div>
+<div class="simbar"><span id="simStatus">شبیه‌سازی متوقف است</span><span id="readout">خروجی: —</span><span id="clock">t = 0.0 s</span></div>
+</section>
+<aside class="right">
+<section class="pane"><h3>کتابخانهٔ ابزارها</h3><input id="search" class="search" placeholder="جست‌وجوی ابزار"><div id="parts" class="parts"></div></section>
+<section class="pane experiment"><h3>آزمایش‌های آماده</h3><div id="experiments"></div></section>
+<section class="pane"><h3>مشخصات پژوهشگر</h3><input id="student" placeholder="نام دانش‌آموز"><input id="teacher" placeholder="نام دبیر"><input id="school" placeholder="نام دبیرستان"><button id="report" class="wide">تهیهٔ گزارش</button></section>
+</aside>
+</main>
+<script src="assets/crocodile-workbench.js"></script>
+</body></html>
