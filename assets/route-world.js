@@ -242,8 +242,22 @@
   }
   function setRoute(rawPoints){
     const pts=rawPoints.map(p=>v(p.x,0,-p.z));
-    curve=new THREE.CatmullRomCurve3(pts,false,"centripetal",.25);
-    pathLength=curve.getLength();
+    const cumulative=[0];
+    for(let i=1;i<pts.length;i++)cumulative.push(cumulative[i-1]+pts[i].distanceTo(pts[i-1]));
+    pathLength=cumulative[cumulative.length-1];
+    // Piecewise-linear geometry preserves the exact straight segments and vertices
+    // selected in the physics experiment instead of smoothing corners.
+    const segmentAt=t=>{
+      const target=Math.max(0,Math.min(1,t))*pathLength;
+      let i=1;while(i<cumulative.length-1&&cumulative[i]<target)i++;
+      const span=Math.max(.000001,cumulative[i]-cumulative[i-1]);
+      return {i,local:Math.max(0,Math.min(1,(target-cumulative[i-1])/span))};
+    };
+    curve={
+      getLength:()=>pathLength,
+      getPointAt:t=>{const q=segmentAt(t);return pts[q.i-1].clone().lerp(pts[q.i],q.local);},
+      getTangentAt:t=>{const q=segmentAt(t);return pts[q.i].clone().sub(pts[q.i-1]).normalize();}
+    };
     buildRoad();
     buildRouteProps();
     if(actor)update(0,0);
