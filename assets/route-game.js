@@ -14,8 +14,8 @@ const measure=points=>points.slice(1).reduce((sum,p,i)=>sum+distance(points[i],p
 const duration=()=>Math.max(1,Math.min(600,Number($("routeDurationInput").value)||20));
 const requestedDistance=()=>Math.max(1,Math.min(500,Number($("routeDistanceInput").value)||80));
 function fmt(t){
- const m=Math.floor(t/60),s=(t%60).toFixed(1);
- return fa(m).padStart(2,"۰")+":"+fa(Number(s)).padStart(4,"۰").replace(".","٫");
+ const m=Math.floor(t/60),whole=Math.floor(t%60),tenth=Math.floor((t%1)*10+0.0001);
+ return fa(m).padStart(2,"۰")+":"+fa(whole).padStart(2,"۰")+"٫"+fa(tenth);
 }
 function scaledPoints(){
  const base=measure(route.points),factor=requestedDistance()/Math.max(base,.001);
