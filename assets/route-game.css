@@ -81,3 +81,11 @@ body{background:radial-gradient(ellipse at 50% -18%,#29475c 0,transparent 48%),#
 .experimenter-console .route-controls{margin:0;padding-top:12px;border-top:1px solid #ffffff20}
 .experimenter-console .route-controls button{min-width:145px}
 @media(max-width:650px){.experimenter-console{padding:12px}.experimenter-console-head{align-items:flex-start;flex-direction:column;gap:8px}.experimenter-console .route-controls button{min-width:0;flex:1 1 calc(50% - 8px)}}
+
+/* Fixed endpoints A-B with independently measured route length. */
+.route-lab-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.route-lab-summary{min-width:0;border-right:0;border-top:1px solid #ffffff20;padding:9px 5px 0}
+.route-lab-summary strong{white-space:normal}
+.route-lab-control[hidden],.route-lab-summary[hidden]{display:none!important}
+#routeStage{font-variant-numeric:tabular-nums}
+@media(max-width:850px){.route-lab-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.route-lab-summary{grid-column:auto}}
