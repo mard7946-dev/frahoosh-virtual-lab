@@ -154,7 +154,7 @@
     return {group:g,wheels:[wheelA,wheelB]};
   }
   function makeCar(){
-    const g=new THREE.Group(),body=mat(0x2e7893,.48),glass=mat(0x9fc8d6,.25),rubber=mat(0x202327);
+    const g=new THREE.Group(),body=mat(0x2e7893,.48),glass=new THREE.MeshStandardMaterial({color:0x9fc8d6,roughness:.25,transparent:true,opacity:.48}),rubber=mat(0x202327);
     addMesh(g,new THREE.BoxGeometry(2,0.75,3.7),body,0,.72,0);
     addMesh(g,new THREE.BoxGeometry(1.55,.8,1.9),glass,0,1.42,.15);
     addMesh(g,new THREE.BoxGeometry(1.85,.16,1.1),body,0,1.05,-1.05);
@@ -204,7 +204,7 @@
         if(vehicleRig?.wheels)vehicleRig.wheels.forEach(w=>w.rotation.z+=dt*8);
       }
     }
-    if(vehicle==="car"&&vehicleRig?.wheels)vehicleRig.wheels.forEach(w=>w.rotation.x+=dt*6);
+    if(vehicle==="car"&&vehicleRig?.wheels)vehicleRig.wheels.forEach(w=>w.rotation.y+=dt*6);
     const behind=v(-tan.x,0,-tan.z);
     const desired=p.clone().add(behind.multiplyScalar(cameraDistance)).add(v(0,5.1,0));
     if(cameraYaw){const offset=desired.clone().sub(p).applyAxisAngle(v(0,1,0),cameraYaw);desired.copy(p).add(offset);}
