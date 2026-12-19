@@ -28,3 +28,19 @@
 .route-mission form>div{display:flex;gap:8px}.route-mission input{min-width:0;flex:1;background:#0b1b29;border:1px solid #3c5e6b;border-radius:9px;padding:11px;color:#f2fbfa;font:12px Vazirmatn}
 .route-mission output{display:block;min-height:22px;margin-top:9px;font-size:11px;color:#8fe7c5}.route-mission output.error{color:#ffb4a8}
 @media(max-width:650px){.route-quest{padding:13px}.route-quest-head{flex-direction:column}.route-facts{gap:8px 14px}.route-facts span{width:100%}.route-clock{font-size:9px}.route-clock strong{font-size:13px}.route-mission{grid-template-columns:1fr}.route-mission form>div{flex-direction:column}.route-mission form button{width:100%}#routeScene3d{height:420px;min-height:340px}.route-selector label{width:100%}.route-selector select{flex:1;min-width:0}}
+
+/* Standalone 3D-only page */
+html,body{min-height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% -18%,#29475c 0,transparent 48%),#081522}
+.route-only-page{width:min(1500px,100%);min-height:100vh;margin:0 auto;padding:clamp(8px,2vw,24px)}
+.route-only-page .route-quest{margin:0;min-height:calc(100vh - 16px);padding:clamp(12px,2vw,24px)}
+.route-only-page .route-scene-wrap{min-height:420px}
+.route-only-page #routeScene3d{height:clamp(420px,62vh,760px);min-height:420px}
+.route-only-page .route-quest-head h3{font-size:clamp(20px,2.4vw,28px)}
+.route-only-page .route-quest-head p{font-size:13px}
+@media(max-width:650px){
+ .route-only-page{padding:0}
+ .route-only-page .route-quest{border-radius:0;border-left:0;border-right:0;min-height:100vh}
+ .route-only-page #routeScene3d{height:58vh;min-height:360px}
+ .route-only-page .route-scene-wrap{min-height:0}
+}
