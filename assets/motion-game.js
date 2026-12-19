@@ -35,17 +35,17 @@ function pointAt(distance){
 function tangentAtEnd(){return unit(vec(path.pts[path.pts.length-2],path.pts[path.pts.length-1]));}
 function tangentAtStart(){return unit(vec(path.pts[0],path.pts[1]));}
 function getSingleAt(t){
- const a=cfg.friction?.35:0,v0=4.2,d=Math.min(path.total,Math.max(0,v0*t-.5*a*t*t)),speed=Math.sqrt(Math.max(0,v0*v0-2*a*d));
+ const a=cfg.friction ? 0.35 : 0,v0=4.2,d=Math.min(path.total,Math.max(0,v0*t-.5*a*t*t)),speed=Math.sqrt(Math.max(0,v0*v0-2*a*d));
  const p=pointAt(d),tan=d>=path.total-.0001?tangentAtEnd():tangentAtStart();
  const pos={x:cfg.origin+p.x,y:p.y};
  return{d,p,pos,speed,velocity:{x:tan.x*speed,y:tan.y*speed}};
 }
 function singleDuration(){
- const a=cfg.friction?.35:0,v=4.2;
+ const a=cfg.friction ? 0.35 : 0,v=4.2;
  return a===0?path.total/v:(v-Math.sqrt(v*v-2*a*path.total))/a;
 }
 function dualAt(t){
- const same=el("dualDirection").value==="same",fr=cfg.friction?.18:0;
+ const same=el("dualDirection").value==="same",fr=cfg.friction ? 0.18 : 0;
  const vA0=3.4,vB0=same?2.1:-2.6,xA0=same?-7:-6,xB0=same?-1.5:6;
  const aA=fr===0?0:-Math.sign(vA0)*fr,aB=fr===0?0:-Math.sign(vB0)*fr;
  return{xA:xA0+vA0*t+.5*aA*t*t,xB:xB0+vB0*t+.5*aB*t*t,vA:vA0+aA*t,vB:vB0+aB*t,xA0,xB0,vA0,vB0,aA,aB};
@@ -102,6 +102,7 @@ function resetView(){
 function updateConfig(){
  cfg={path:el("motionPath").value,origin:Number(el("originPosition").value),friction:el("frictionMode").value==="friction",dual:el("dualMode").checked};
  el("fractionWrap").hidden=cfg.path!=="circle"||cfg.dual;
+ el("motionPath").parentElement.hidden=cfg.dual;
  el("directionWrap").hidden=!cfg.dual;
  el("originPosition").parentElement.hidden=cfg.dual;
  set("originReadout",cfg.dual?"مسیر دو متحرک":fa(cfg.origin)+" متر");
@@ -173,4 +174,5 @@ el("motionReset").addEventListener("click",updateConfig);
 window.addEventListener("motion-game-open",()=>{updateConfig();});
 window.addEventListener("resize",draw);
 updateConfig();
+el("playPanel").hidden=true;el("motionPanel").hidden=false;
 })();
