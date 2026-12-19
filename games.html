@@ -44,13 +44,30 @@
  <div id="dualData" class="data-grid" hidden><div><small>زمان حرکت</small><b id="dualTime">—</b></div><div><small>مکان آغازین A</small><b id="dualX0A">—</b></div><div><small>مکان آغازین B</small><b id="dualX0B">—</b></div><div><small>مکان پایانی A</small><b id="dualXfA">—</b></div><div><small>مکان پایانی B</small><b id="dualXfB">—</b></div><div><small>سرعت آغازین A و B</small><b id="dualVi">—</b></div><div><small>سرعت پایانی A و B</small><b id="dualVf">—</b></div></div></div>
  <div class="mission-box" id="motionMission" hidden><div><span class="eyebrow">YOUR SCIENCE MISSION</span><h3 id="missionQuestion">—</h3><p id="missionHint">با استفاده از داده‌های آزمایش، پاسخ را محاسبه کن.</p></div><form id="missionForm"><label for="missionAnswer">پاسخ تو <small id="missionUnit"></small></label><div class="answer-entry"><input id="missionAnswer" type="text" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن"><button type="submit">ثبت پاسخ</button></div><div id="missionFeedback" aria-live="polite"></div></form></div>
  <section class="route-quest">
-  <div class="route-quest-head"><div><span class="eyebrow">POINT TO POINT · INTERACTIVE JOURNEY</span><h3>مسیرساز حرکت نقطه‌به‌نقطه</h3><p>هر بار یک جابه‌جایی تعریف کن؛ مثلاً ۴۰ متر به راست و سپس ۱۵ متر به بالا.</p></div><span class="route-badge">کنترل کامل زمان</span></div>
-  <div class="route-builder"><label>جهت حرکت<select id="routeDirection"><option value="right">به سمت راست ←</option><option value="left">به سمت چپ →</option><option value="up">به سمت بالا ↑</option><option value="down">به سمت پایین ↓</option></select></label><label>فاصله (متر)<input id="routeDistance" type="number" min="1" max="500" step="1" value="40"></label><button id="addRoutePoint" type="button">＋ افزودن نقطه</button><button id="clearRoute" type="button" class="route-clear">پاک‌کردن مسیر</button></div>
-  <div class="route-summary"><b>نقاط مسیر</b><span id="routePointCount">هنوز نقطه‌ای اضافه نشده</span></div><ol id="routePointList" class="route-point-list"><li class="route-empty">برای ساخت مسیر، جهت و فاصله را انتخاب و «افزودن نقطه» را بزن.</li></ol>
-  <div class="route-scene-wrap"><div class="route-scene-top"><span>🧭 نقشهٔ زندهٔ مسیر</span><span id="routeStatus">آمادهٔ طراحی مسیر</span></div><canvas id="routeCanvas" width="1000" height="340" aria-label="نمایش انیمیشنی مسیر حرکت پژوهشگر"></canvas><div class="route-clock">زمان حرکت: <strong id="routeClock">۰۰:۰۰٫۰</strong><span id="routePosition">مکان: مبدأ</span></div></div>
-  <div class="route-controls"><button id="routeStart" type="button">▶ شروع حرکت</button><button id="routePause" type="button" disabled>Ⅱ توقف زمان</button><button id="routeResume" type="button" disabled>ادامه حرکت</button><button id="routeStep" type="button" disabled>حرکت تا نقطهٔ بعدی</button><button id="routeReset" type="button" class="route-clear">بازنشانی متحرک</button></div>
-  <p class="route-hint" id="routeHint">حرکت فقط در همین صفحه انجام می‌شود. هر زمان بخواهی می‌توانی زمان‌سنج را متوقف کنی.</p>
-  <div class="route-mission" id="routeMission" hidden><div><span class="eyebrow">SCIENCE QUESTION</span><h4 id="routeQuestion">—</h4><p id="routeQuestionHint">از داده‌های مسیر کمک بگیر.</p></div><form id="routeAnswerForm"><label for="routeAnswer">پاسخ تو <small id="routeUnit"></small></label><div><input id="routeAnswer" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن"><button type="submit">بررسی پاسخ</button></div><output id="routeFeedback" aria-live="polite"></output></form></div>
+  <div class="route-quest-head"><div><span class="eyebrow">3D MOTION JOURNEY · SCIENCE LAB</span><h3>سفر سه‌بعدی پژوهشگر</h3><p>یک مسیر را انتخاب کن؛ ابتدا راهنمای علمی آن را بخوان و سپس حرکت واقعی‌نما را تماشا کن.</p></div><span class="route-badge">حرکت و زمان‌سنج خودکار</span></div>
+  <div class="route-selector">
+   <label for="routePreset">انتخاب مسیر آزمایش</label>
+   <select id="routePreset">
+    <option value="straight">مسیر ۱ · حرکت مستقیم</option>
+    <option value="corner">مسیر ۲ · حرکت دو مرحله‌ای (شکل L)</option>
+    <option value="zigzag">مسیر ۳ · حرکت زیگزاگی</option>
+    <option value="return">مسیر ۴ · رفت و برگشت</option>
+   </select>
+  </div>
+  <article class="route-brief" id="routeBrief" aria-live="polite">
+   <span class="eyebrow">پیش از شروع، بخوان</span><h4 id="routeBriefTitle">حرکت مستقیم</h4>
+   <p id="routeBriefText">پژوهشگر از نقطهٔ شروع در یک راستا حرکت می‌کند. در این آزمایش، مسافت طی‌شده و جابه‌جایی را با هم مقایسه کن.</p>
+   <div class="route-facts"><span>مسافت مسیر: <b id="routeDistanceFact">۸۰ متر</b></span><span>زمان اجرای آزمایش: <b id="routeDurationFact">۲۰ ثانیه</b></span><span>سرعت حرکت: <b>۴ متر بر ثانیه</b></span></div>
+   <p class="route-learning" id="routeLearning">نکتهٔ علمی: در حرکت مستقیم و بدون تغییر جهت، اندازهٔ جابه‌جایی با مسافت برابر است.</p>
+  </article>
+  <div class="route-scene-wrap">
+   <div class="route-scene-top"><span>🌐 شبیه‌ساز سه‌بعدی مسیر</span><span id="routeStatus">منتظر شروع آزمایش</span></div>
+   <canvas id="routeCanvas" width="1000" height="460" aria-label="نمای سه‌بعدی حرکت پژوهشگر در مسیر انتخاب‌شده"></canvas>
+   <div class="route-clock"><span>زمان سپری‌شده</span><strong id="routeClock">۰۰:۰۰٫۰</strong><span id="routePosition">موقعیت: نقطهٔ شروع</span></div>
+  </div>
+  <div class="route-controls"><button id="routeStart" type="button">▶ شروع آزمایش</button><button id="routeAgain" type="button" class="route-clear" hidden>↻ اجرای دوباره / انتخاب مسیر دیگر</button></div>
+  <p class="route-hint" id="routeHint">پس از شروع، پژوهشگر و زمان‌سنج بدون توقف تا پایان مسیر حرکت می‌کنند؛ زمان و مسافت از پیش برای هر آزمایش تعیین شده‌اند.</p>
+  <div class="route-mission" id="routeMission" hidden><div><span class="eyebrow">تحلیل تجربهٔ مشاهده‌شده</span><h4 id="routeQuestion">—</h4><p id="routeQuestionHint">با توجه به حرکت مشاهده‌شده پاسخ بده.</p></div><form id="routeAnswerForm"><label for="routeAnswer">پاسخ تو <small id="routeUnit"></small></label><div><input id="routeAnswer" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن"><button type="submit">بررسی پاسخ</button></div><output id="routeFeedback" aria-live="polite"></output></form></div>
  </section>
  <div class="motion-footnote">یادآوری: تندی متوسط از مسافت کل و اندازهٔ سرعت متوسط از جابه‌جایی به دست می‌آید. در شتاب متوسط، تغییر بردار سرعت را در نظر بگیر.</div>
 </section>
