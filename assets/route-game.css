@@ -44,3 +44,19 @@ body{background:radial-gradient(ellipse at 50% -18%,#29475c 0,transparent 48%),#
  .route-only-page #routeScene3d{height:58vh;min-height:360px}
  .route-only-page .route-scene-wrap{min-height:0}
 }
+
+/* Compact experiment controls: only the 3D experiment and its live parameters remain visible. */
+.route-only-page .route-quest{display:flex;flex-direction:column;gap:12px}
+.route-only-page .route-quest-head{align-items:center}
+.route-lab-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:13px;border:1px solid #29485d;border-radius:13px;background:#0b1b29}
+.route-lab-control{display:flex;flex-direction:column;gap:7px;min-width:0}
+.route-lab-control label,.route-lab-summary span{font-size:11px;font-weight:700;color:#bcd1da}
+.route-lab-control select,.route-lab-control input{width:100%;min-width:0;box-sizing:border-box;background:#172f43;border:1px solid #45677b;color:#f1fbfa;border-radius:9px;padding:11px;font:13px Vazirmatn}
+.route-lab-control input{direction:ltr;text-align:center}
+.route-lab-summary{display:flex;flex-direction:column;gap:7px;min-width:125px;padding:8px 12px;border-right:1px solid #ffffff20}
+.route-lab-summary strong{font-size:13px;color:#75e5cf;white-space:nowrap}
+.route-only-page .route-scene-wrap{flex:1}
+.route-only-page #routeScene3d{height:clamp(400px,60vh,720px)}
+.route-only-page .route-hint{margin:0;min-height:20px}
+@media(max-width:850px){.route-lab-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.route-lab-summary{border-right:0;border-top:1px solid #ffffff20;grid-column:1/-1;padding:10px 0 0}}
+@media(max-width:650px){.route-only-page .route-quest{gap:9px}.route-only-page .route-quest-head{flex-direction:row;align-items:flex-start}.route-only-page .route-quest-head p{font-size:11px}.route-lab-controls{gap:8px;padding:10px}.route-lab-control label{font-size:10px}.route-lab-control select,.route-lab-control input{padding:9px;font-size:12px}.route-only-page #routeScene3d{height:52vh;min-height:320px}.route-only-page .route-scene-wrap{min-height:0}}
