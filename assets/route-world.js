@@ -133,21 +133,81 @@
   }
   function limb(parent,x,y,len,radius,material){
     const pivot=new THREE.Group();pivot.position.set(x,y,0);parent.add(pivot);
-    addMesh(pivot,new THREE.CylinderGeometry(radius*.72,radius,len,10),material,0,-len/2,0);
-    addMesh(pivot,new THREE.SphereGeometry(radius,10,8),material,0,-len,0);
+    addMesh(pivot,new THREE.CylinderGeometry(radius*.78,radius,len,12),material,0,-len/2,0);
+    addMesh(pivot,new THREE.SphereGeometry(radius,12,10),material,0,-len,0);
     return pivot;
   }
   function makeHuman(parent,seated=false){
+    // Stylized, fully modelled 3D school student. Face points toward local -Z.
     const g=new THREE.Group();parent.add(g);
-    const skin=mat(0xd4a17d),shirt=mat(0x287a91),pants=mat(0x263b58),shoe=mat(0x252a30);
-    addMesh(g,new THREE.BoxGeometry(.62,.72,.34),shirt,0,1.35,0);
-    addMesh(g,new THREE.SphereGeometry(.24,18,14),skin,0,1.95,0);
-    addMesh(g,new THREE.CylinderGeometry(.19,.21,.12,12),mat(0x283b48),0,2.15,0);
-    const arms=[limb(g,-.39,1.6,.57,.095,shirt),limb(g,.39,1.6,.57,.095,shirt)];
-    const legs=[limb(g,-.18,.99,.62,.12,pants),limb(g,.18,.99,.62,.12,pants)];
-    legs.forEach((leg,i)=>addMesh(leg,new THREE.BoxGeometry(.2,.13,.36),shoe,0,-.64,-.08));
-    if(seated){g.position.set(0,.15,.25);g.rotation.x=.22;legs[0].rotation.x=-1.05;legs[1].rotation.x=-1.05;}
-    return {group:g,arms,legs};
+    const skin=mat(0xe4b18b,.72),skinShadow=mat(0xc98e6c,.78);
+    const shirt=mat(0x247f9b,.72),shirtLight=mat(0x42a3b8,.7);
+    const pants=mat(0x243b5a,.82),shoe=mat(0x202832,.78);
+    const hair=mat(0x30251f,.92),white=mat(0xf7f5ed,.42);
+    const eye=mat(0x201c1a,.35),iris=mat(0x4c3022,.35),bag=mat(0x9a4939,.82);
+    // Torso, waist and school shirt details.
+    addMesh(g,new THREE.BoxGeometry(.67,.78,.38),shirt,0,1.34,0);
+    addMesh(g,new THREE.BoxGeometry(.58,.13,.39),pants,0,.91,0);
+    addMesh(g,new THREE.BoxGeometry(.69,.13,.4),shirtLight,0,1.69,0);
+    // Shirt collar, placket and buttons.
+    const collarL=addMesh(g,new THREE.BoxGeometry(.16,.12,.08),white,-.105,1.72,-.205);collarL.rotation.z=-.28;
+    const collarR=addMesh(g,new THREE.BoxGeometry(.16,.12,.08),white,.105,1.72,-.205);collarR.rotation.z=.28;
+    addMesh(g,new THREE.BoxGeometry(.045,.36,.025),shirtLight,0,1.43,-.205);
+    for(let i=0;i<3;i++)addMesh(g,new THREE.SphereGeometry(.018,8,6),white,0,1.56-i*.105,-.225,false);
+    // Neck, head, ears, expressive cartoon face.
+    addMesh(g,new THREE.CylinderGeometry(.105,.12,.18,14),skin,0,1.82,0);
+    addMesh(g,new THREE.SphereGeometry(.285,24,20),skin,0,2.13,-.015);
+    addMesh(g,new THREE.SphereGeometry(.075,12,10),skinShadow,-.28,2.12,0);
+    addMesh(g,new THREE.SphereGeometry(.075,12,10),skinShadow,.28,2.12,0);
+    // Hair cap and side locks.
+    const cap=addMesh(g,new THREE.SphereGeometry(.294,24,16,0,Math.PI*2,0,Math.PI*.58),hair,0,2.19,.005);
+    addMesh(g,new THREE.SphereGeometry(.105,14,10),hair,-.22,2.12,.025);
+    addMesh(g,new THREE.SphereGeometry(.105,14,10),hair,.22,2.12,.025);
+    for(let i=0;i<5;i++){
+      const x=(i-2)*.095;
+      const tuft=addMesh(g,new THREE.ConeGeometry(.075,.19,9),hair,x,2.38+((i%2)*.025),-.025);
+      tuft.rotation.z=(i-2)*-.13;
+    }
+    // Eyes, pupils, brows, nose and friendly smile on the front plane.
+    for(const x of [-.105,.105]){
+      addMesh(g,new THREE.SphereGeometry(.052,14,12),white,x,2.15,-.254);
+      addMesh(g,new THREE.SphereGeometry(.027,12,10),iris,x,2.15,-.299);
+      addMesh(g,new THREE.SphereGeometry(.014,10,8),eye,x,2.15,-.319);
+      const brow=addMesh(g,new THREE.BoxGeometry(.105,.025,.025),hair,x,2.235,-.255);brow.rotation.z=x<0?-.12:.12;
+    }
+    addMesh(g,new THREE.SphereGeometry(.04,12,10),skinShadow,0,2.075,-.29);
+    const smileCurve=new THREE.CatmullRomCurve3([v(-.075,2.015,-.274),v(0,1.99,-.292),v(.075,2.015,-.274)]);
+    const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,12,.012,6,false),eye);g.add(smile);
+    // Backpack visible from rear, with straps and top loop.
+    addMesh(g,new THREE.BoxGeometry(.48,.58,.2),bag,0,1.38,.285);
+    addMesh(g,new THREE.BoxGeometry(.4,.12,.215),mat(0xb9654c),0,1.13,.3);
+    for(const x of [-.255,.255]){
+      const strap=addMesh(g,new THREE.BoxGeometry(.075,.57,.055),bag,x,1.4,.205);
+      strap.rotation.z=x<0?-.12:.12;
+    }
+    addMesh(g,new THREE.TorusGeometry(.09,.025,8,14,Math.PI),bag,0,1.72,.31);
+    // Articulated arms with rounded hands.
+    const arms=[limb(g,-.405,1.59,.48,.105,shirt),limb(g,.405,1.59,.48,.105,shirt)];
+    const hands=[];
+    arms.forEach((arm,i)=>{
+      addMesh(arm,new THREE.SphereGeometry(.095,12,10),skin,0,-.52,-.005);
+      hands.push(arm.children[arm.children.length-1]);
+      addMesh(arm,new THREE.BoxGeometry(.205,.13,.19),shirtLight,0,-.13,0);
+    });
+    // Articulated legs and chunky trainers.
+    const legs=[limb(g,-.19,.94,.58,.135,pants),limb(g,.19,.94,.58,.135,pants)];
+    legs.forEach((leg,i)=>{
+      addMesh(leg,new THREE.BoxGeometry(.23,.17,.4),shoe,0,-.61,-.12);
+      addMesh(leg,new THREE.BoxGeometry(.235,.035,.28),white,0,-.535,-.16,false);
+      addMesh(leg,new THREE.BoxGeometry(.04,.055,.16),shirtLight,0,-.56,-.31,false);
+    });
+    if(seated){
+      g.position.set(0,.12,.2);g.rotation.x=.16;
+      legs[0].rotation.x=-1.05;legs[1].rotation.x=-1.05;
+      arms[0].rotation.x=-.8;arms[1].rotation.x=-.8;
+      arms[0].rotation.z=-.16;arms[1].rotation.z=.16;
+    }
+    return {group:g,arms,legs,hands};
   }
   function makeBike(){
     const g=new THREE.Group(),metal=mat(0xd6e0e3,.45),rubber=mat(0x20262b),seat=mat(0x282e34);
