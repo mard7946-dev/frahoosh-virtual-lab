@@ -8,3 +8,5 @@
 
 /* Welcome-page continuation arrow sits at the bottom edge of the first screen. */
 .welcome-content{padding-bottom:105px}.welcome-content>.next-arrow{position:absolute;bottom:12px;min-width:175px;justify-content:center;gap:16px}.welcome-content>.next-arrow b{font-size:25px;line-height:1}@media(max-width:600px){.welcome-content{padding-bottom:96px}.welcome-content>.next-arrow{bottom:10px}}
+
+[hidden]{display:none!important}
