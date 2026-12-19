@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081522">
 <title>بازی‌های آزمایشگاهی | فراهوش نوین</title>
-<link rel="stylesheet" href="assets/games.css">
+<link rel="stylesheet" href="assets/games.css"><link rel="stylesheet" href="assets/route-game.css">
 </head>
 <body>
 <div class="games-shell">
@@ -43,6 +43,15 @@
  <div id="singleData" class="data-grid"><div><small>طول مسیر طی‌شده</small><b id="dataDistance">—</b></div><div><small>زمان حرکت</small><b id="dataTime">—</b></div><div><small>مکان آغازین x₀</small><b id="dataX0">—</b></div><div><small>مکان پایانی x</small><b id="dataXf">—</b></div><div><small>مکان پایانی y</small><b id="dataYf">—</b></div><div><small>سرعت آغازین (x,y)</small><b id="dataVi">—</b></div><div><small>سرعت پایانی (x,y)</small><b id="dataVf">—</b></div></div>
  <div id="dualData" class="data-grid" hidden><div><small>زمان حرکت</small><b id="dualTime">—</b></div><div><small>مکان آغازین A</small><b id="dualX0A">—</b></div><div><small>مکان آغازین B</small><b id="dualX0B">—</b></div><div><small>مکان پایانی A</small><b id="dualXfA">—</b></div><div><small>مکان پایانی B</small><b id="dualXfB">—</b></div><div><small>سرعت آغازین A و B</small><b id="dualVi">—</b></div><div><small>سرعت پایانی A و B</small><b id="dualVf">—</b></div></div></div>
  <div class="mission-box" id="motionMission" hidden><div><span class="eyebrow">YOUR SCIENCE MISSION</span><h3 id="missionQuestion">—</h3><p id="missionHint">با استفاده از داده‌های آزمایش، پاسخ را محاسبه کن.</p></div><form id="missionForm"><label for="missionAnswer">پاسخ تو <small id="missionUnit"></small></label><div class="answer-entry"><input id="missionAnswer" type="text" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن"><button type="submit">ثبت پاسخ</button></div><div id="missionFeedback" aria-live="polite"></div></form></div>
+ <section class="route-quest">
+  <div class="route-quest-head"><div><span class="eyebrow">POINT TO POINT · INTERACTIVE JOURNEY</span><h3>مسیرساز حرکت نقطه‌به‌نقطه</h3><p>هر بار یک جابه‌جایی تعریف کن؛ مثلاً ۴۰ متر به راست و سپس ۱۵ متر به بالا.</p></div><span class="route-badge">کنترل کامل زمان</span></div>
+  <div class="route-builder"><label>جهت حرکت<select id="routeDirection"><option value="right">به سمت راست ←</option><option value="left">به سمت چپ →</option><option value="up">به سمت بالا ↑</option><option value="down">به سمت پایین ↓</option></select></label><label>فاصله (متر)<input id="routeDistance" type="number" min="1" max="500" step="1" value="40"></label><button id="addRoutePoint" type="button">＋ افزودن نقطه</button><button id="clearRoute" type="button" class="route-clear">پاک‌کردن مسیر</button></div>
+  <div class="route-summary"><b>نقاط مسیر</b><span id="routePointCount">هنوز نقطه‌ای اضافه نشده</span></div><ol id="routePointList" class="route-point-list"><li class="route-empty">برای ساخت مسیر، جهت و فاصله را انتخاب و «افزودن نقطه» را بزن.</li></ol>
+  <div class="route-scene-wrap"><div class="route-scene-top"><span>🧭 نقشهٔ زندهٔ مسیر</span><span id="routeStatus">آمادهٔ طراحی مسیر</span></div><canvas id="routeCanvas" width="1000" height="340" aria-label="نمایش انیمیشنی مسیر حرکت پژوهشگر"></canvas><div class="route-clock">زمان حرکت: <strong id="routeClock">۰۰:۰۰٫۰</strong><span id="routePosition">مکان: مبدأ</span></div></div>
+  <div class="route-controls"><button id="routeStart" type="button">▶ شروع حرکت</button><button id="routePause" type="button" disabled>Ⅱ توقف زمان</button><button id="routeResume" type="button" disabled>ادامه حرکت</button><button id="routeStep" type="button" disabled>حرکت تا نقطهٔ بعدی</button><button id="routeReset" type="button" class="route-clear">بازنشانی متحرک</button></div>
+  <p class="route-hint" id="routeHint">حرکت فقط در همین صفحه انجام می‌شود. هر زمان بخواهی می‌توانی زمان‌سنج را متوقف کنی.</p>
+  <div class="route-mission" id="routeMission" hidden><div><span class="eyebrow">SCIENCE QUESTION</span><h4 id="routeQuestion">—</h4><p id="routeQuestionHint">از داده‌های مسیر کمک بگیر.</p></div><form id="routeAnswerForm"><label for="routeAnswer">پاسخ تو <small id="routeUnit"></small></label><div><input id="routeAnswer" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن"><button type="submit">بررسی پاسخ</button></div><output id="routeFeedback" aria-live="polite"></output></form></div>
+ </section>
  <div class="motion-footnote">یادآوری: تندی متوسط از مسافت کل و اندازهٔ سرعت متوسط از جابه‌جایی به دست می‌آید. در شتاب متوسط، تغییر بردار سرعت را در نظر بگیر.</div>
 </section>
 <section class="play-panel" id="playPanel">
@@ -56,5 +65,5 @@
 <footer><span>فراهوش نوین</span><span>بازی کن، بیازما، یاد بگیر</span><a href="index.html">ورود به میز آزمایشگاه</a></footer>
 </main>
 </div>
-<script src="assets/games.js"></script><script src="assets/motion-game.js"></script>
+<script src="assets/games.js"></script><script src="assets/motion-game.js"></script><script src="assets/route-game.js"></script>
 </body></html>
