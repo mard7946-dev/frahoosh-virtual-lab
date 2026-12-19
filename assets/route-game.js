@@ -32,6 +32,9 @@ function applySettings(){
  $("routeSpeedFact").textContent=fa(total/duration())+" متر بر ثانیه";
  reset(false);
 }
+function lockControls(locked){
+ ["routePreset","routeVehicle","routeDistanceInput","routeDurationInput"].forEach(id=>$(id).disabled=locked);
+}
 function updateReadout(){
  const p=window.RouteWorld.getPointAt(progress);
  $("routeClock").textContent=fmt(elapsed);
@@ -40,7 +43,7 @@ function updateReadout(){
 }
 function reset(showHint=true){
  if(raf)cancelAnimationFrame(raf);
- raf=0;running=false;progress=0;elapsed=0;last=0;
+ raf=0;running=false;progress=0;elapsed=0;last=0;lockControls(false);
  $("routeStart").hidden=false;$("routeStart").disabled=false;$("routeAgain").hidden=true;
  $("routeStatus").textContent="آماده حرکت";
  $("routeHint").textContent=showHint?"تنظیمات را تغییر بده یا حرکت را شروع کن.":"تنظیمات ثبت شد؛ محیط سه‌بعدی آماده آزمایش است.";
@@ -49,7 +52,7 @@ function reset(showHint=true){
 function start(){
  if(running)return;
  if(progress>=total-.0001)reset(false);
- running=true;$("routeStart").disabled=true;$("routeStatus").textContent="در حال حرکت";
+ running=true;lockControls(true);$("routeStart").disabled=true;$("routeStatus").textContent="در حال حرکت";
  $("routeHint").textContent="حرکت در محیط سه‌بعدی در حال اجراست؛ می‌توانی زاویه دید را با لمس صحنه تغییر بدهی.";
  last=0;raf=requestAnimationFrame(frame);
 }
@@ -64,7 +67,7 @@ function frame(ts){
  $("routePosition").textContent="موقعیت: ("+fa(p.x)+", "+fa(p.z)+") متر";
  window.RouteWorld.update(progress,dt);
  if(elapsed>=duration()-.0001){
-  running=false;raf=0;progress=total;elapsed=duration();
+  running=false;raf=0;progress=total;elapsed=duration();lockControls(false);
   $("routeClock").textContent=fmt(elapsed);
   $("routeStatus").textContent="حرکت به پایان رسید";
   $("routeHint").textContent="آزمایش کامل شد. برای اجرای دوباره، دکمه اجرای دوباره را بزن یا تنظیمات را تغییر بده.";
