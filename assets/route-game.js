@@ -28,6 +28,7 @@ function setMetricReadouts(){
  $("routePathDistanceFact").textContent=fa(total)+" متر";
  $("routeDisplacementFact").textContent=fa(requestedDistance())+" متر";
  $("routeSpeedFact").textContent=fa(total/duration())+" متر بر ثانیه";
+ $("routeAvgVelocityFact").textContent=fa(requestedDistance()/duration())+" متر بر ثانیه";
  const circle=shape==="circle";
  $("routeRadiusWrap").hidden=!circle;$("routeRadiusFactWrap").hidden=!circle;
  if(circle){$("routeRadiusFact").textContent=fa(radius)+" متر";}
