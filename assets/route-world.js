@@ -110,6 +110,7 @@
     while(routeRoot.children.length)routeRoot.remove(routeRoot.children[0]);
     if(!curve)return;
     const samples=Array.from({length:181},(_,i)=>curve.getPointAt(i/180));
+    makeRibbon(samples,15,sidewalkMat,routeRoot);
     makeRibbon(samples,9,edgeMat,routeRoot);
     makeRibbon(samples,7.4,roadMat,routeRoot);
     for(let i=0;i<90;i+=2){
@@ -178,6 +179,7 @@
     curve=new THREE.CatmullRomCurve3(pts,false,"centripetal",.25);
     pathLength=curve.getLength();
     buildRoad();
+    buildRouteProps();
     if(actor)update(0,0);
     return pathLength;
   }
