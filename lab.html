@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
+<title>آزمایشگاه مجازی فراهوش نوین</title>
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">F<span>+</span></div><div><strong>فراهوش <b>LAB</b></strong><small>آزمایشگاه مجازی نوین</small></div></div>
+ <div class="lab-title"><span class="live-dot"></span><div><strong>آزمایشگاه فیزیک</strong><small>محیط کار آزاد · همه پایه‌ها</small></div></div>
+ <div class="top-actions"><a class="soft-btn" href="games.html" style="text-decoration:none">🎮 بازی‌های آزمایشگاهی</a><button id="helpBtn" class="icon-btn" title="راهنما">؟</button><button id="reportBtn" class="soft-btn">گزارش آزمایش</button><div class="avatar">هـ</div></div>
+</header>
+<div class="identity-strip" id="identityStrip">
+ <span>پژوهشگر:</span><input id="studentName" placeholder="نام و نام خانوادگی" aria-label="نام دانش‌آموز">
+ <span>دبیر:</span><input id="teacherName" placeholder="نام دبیر" aria-label="نام دبیر">
+ <span>مدرسه:</span><input id="schoolName" placeholder="نام دبیرستان" aria-label="نام مدرسه">
+ <button id="saveIdentity">ثبت مشخصات</button><small id="identityStatus">برای درج در گزارش آزمایش</small>
+</div>
+<main class="main-grid">
+ <aside class="equipment-panel panel">
+  <div class="panel-heading"><div><span class="eyebrow">EQUIPMENT LIBRARY</span><h2>قفسه تجهیزات</h2></div><span class="count" id="equipmentCount">۱۳ وسیله</span></div>
+  <label class="search-box"><span>⌕</span><input id="equipmentSearch" placeholder="جست‌وجوی ابزار..."></label>
+  <nav class="category-tabs" id="categoryTabs"><button class="active" data-category="all">همه</button><button data-category="electric">الکتریکی</button><button data-category="measure">اندازه‌گیری</button><button data-category="mechanic">مکانیک</button><button data-category="optics">نور</button></nav>
+  <div class="equipment-grid" id="equipmentGrid"></div>
+  <div class="shelf-tip"><span>✥</span><div><b>راهنمای استفاده</b><small>وسیله را بکشید و روی میز رها کنید؛ یا روی آن بزنید.</small></div></div>
+ </aside>
+ <section class="work-area">
+  <div class="work-toolbar"><div><span class="eyebrow">WORKSPACE / 01</span><h1>میز کار آزمایشگاه</h1></div><div class="toolbar-actions"><button id="undoBtn" class="tool-btn">↶ بازگردانی</button><button id="clearBench" class="tool-btn danger">پاک‌سازی میز</button><button id="zoomBtn" class="tool-btn">＋ بزرگ‌نمایی</button></div></div>
+  <div class="bench-frame"><div class="bench-ruler"><span>میز آزمایشگاهی · سطح کار ضدلغزش</span><span id="benchStatus">آمادهٔ چیدمان</span></div>
+   <div class="bench" id="bench" aria-label="میز کار؛ ابزارها را اینجا قرار دهید"><div class="bench-grid"></div><div class="bench-empty" id="benchEmpty"><div class="empty-icon">⌁</div><b>میز کار شما آماده است</b><span>ابزارها را از قفسه انتخاب کنید و به این قسمت بکشید.</span></div><div class="bench-items" id="benchItems"></div></div>
+   <div class="bench-footer"><span>DRAG & DROP · چیدمان آزاد تجهیزات</span><span id="objectCount">۰ وسیله روی میز</span></div>
+  </div>
+  <section class="experiment-dock panel"><div class="dock-head"><div><span class="eyebrow">EXPERIMENT STUDIO</span><h2>میز فرمان آزمایش</h2></div><div class="experiment-picker"><label for="experimentSelect">آزمایش فعال</label><select id="experimentSelect"><option value="ohm">بررسی رابطهٔ ولتاژ و جریان (قانون اهم)</option><option value="motion">بررسی حرکت و اندازه‌گیری زمان</option><option value="spring">بررسی رابطهٔ نیرو و کشیدگی فنر</option></select></div></div>
+   <div class="dock-content"><div class="control-block"><div class="control-title">کنترل آزمایش</div><div class="control-row"><button id="runExperiment" class="run-btn">▶ اجرای آزمایش</button><button id="pauseExperiment" class="tool-btn">Ⅱ توقف</button><button id="resetExperiment" class="tool-btn">⟲ بازنشانی</button></div><div class="status-line"><i id="runLed"></i><span id="runStatus">آزمایش اجرا نشده است</span></div></div>
+    <div class="control-block parameter-block"><div class="control-title">پارامترهای قابل تغییر</div><div id="parameterControls"></div></div>
+    <div class="control-block readout-block"><div class="control-title">اندازه‌گیری زنده</div><div class="readouts"><div><small>کمیت اول</small><b id="voltageValue">—</b><em id="unitOne">V</em></div><div><small>کمیت دوم</small><b id="currentValue">—</b><em id="unitTwo">A</em></div><div><small>کمیت سوم</small><b id="resistanceValue">—</b><em id="unitThree">Ω</em></div></div></div>
+   </div><div class="graph-wrap"><div class="graph-head"><div><b>نمودار داده‌های آزمایش</b><small id="graphCaption">با اجرای آزمایش، داده‌ها ثبت می‌شوند.</small></div><button id="clearGraph" class="tool-btn">پاک‌کردن داده‌ها</button></div><canvas id="dataGraph" width="900" height="230"></canvas></div>
+  </section>
+ </section>
+ <aside class="inspector panel"><div class="panel-heading"><div><span class="eyebrow">PROPERTY INSPECTOR</span><h2>تنظیمات و مشخصات</h2></div><span class="inspect-icon">⚙</span></div>
+  <div id="inspectorContent" class="inspector-content"><div class="inspector-empty"><div>⌖</div><b>وسیله‌ای انتخاب نشده</b><span>برای مشاهدهٔ مشخصات و تنظیمات، روی یکی از وسایل میز کار بزنید.</span></div></div>
+  <div class="notebook"><div class="notebook-head"><span>✎</span><b>دفترچه پژوهشگر</b></div><label for="hypothesis">فرضیهٔ من</label><textarea id="hypothesis" rows="3" placeholder="پیش‌بینی می‌کنم اگر..."></textarea><label for="observation">مشاهده و نتیجه‌گیری</label><textarea id="observation" rows="4" placeholder="آنچه در آزمایش مشاهده کردم..."></textarea><button id="saveNotes" class="soft-btn full">ذخیره در دفترچه</button><small id="notesStatus"></small></div>
+ </aside>
+</main>
+<footer><span>فراهوش نوین</span><span>محیط شبیه‌سازی آموزشی · نسخهٔ توسعه</span><span>ساخته‌شده برای کاوش، تجربه و کشف</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop hidden" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="eyebrow">QUICK GUIDE</span><h2>شروع کار در آزمایشگاه</h2><ol><li>از قفسه، ابزار موردنظر را به میز بکشید.</li><li>برای انتخاب و تنظیم وسیله روی آن کلیک کنید.</li><li>آزمایش را از میز فرمان انتخاب و پارامترهای آن را تغییر دهید.</li><li>پس از چیدمان تجهیزات، اجرای آزمایش را بزنید و داده‌ها را بررسی کنید.</li></ol><p>این نسخه، نمونهٔ اولیهٔ هستهٔ تعاملی است؛ اتصال فیزیکی سیم‌ها و مدل‌های تخصصی هر آزمایش در مراحل بعدی تکمیل می‌شود.</p></div></div>
+<script src="assets/lab.js"></script>
+</body></html>
