@@ -60,3 +60,12 @@ body{background:radial-gradient(ellipse at 50% -18%,#29475c 0,transparent 48%),#
 .route-only-page .route-hint{margin:0;min-height:20px}
 @media(max-width:850px){.route-lab-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.route-lab-summary{border-right:0;border-top:1px solid #ffffff20;grid-column:1/-1;padding:10px 0 0}}
 @media(max-width:650px){.route-only-page .route-quest{gap:9px}.route-only-page .route-quest-head{flex-direction:row;align-items:flex-start}.route-only-page .route-quest-head p{font-size:11px}.route-lab-controls{gap:8px;padding:10px}.route-lab-control label{font-size:10px}.route-lab-control select,.route-lab-control input{padding:9px;font-size:12px}.route-only-page #routeScene3d{height:52vh;min-height:320px}.route-only-page .route-scene-wrap{min-height:0}}
+
+/* Interactive motion controls */
+.route-controls{align-items:center}
+.route-controls button{min-height:42px}
+.route-controls button:disabled{opacity:.42;filter:saturate(.55);cursor:not-allowed}
+.route-controls .route-clear{background:#26394a;color:#d4e4eb;border:1px solid #496276}
+.route-controls #routePause:not(:disabled){background:#6b4d25;color:#fff0c8;border-color:#a47b3e}
+.route-controls #routeStart:not(:disabled){background:linear-gradient(110deg,#55dfc7,#80e3b3);color:#08282b}
+@media(max-width:650px){.route-controls button{flex:1 1 calc(50% - 8px);padding:10px 8px;font-size:11px}}
