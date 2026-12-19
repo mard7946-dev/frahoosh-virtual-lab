@@ -175,5 +175,5 @@ el("motionReset").addEventListener("click",updateConfig);
 window.addEventListener("motion-game-open",()=>{updateConfig();});
 window.addEventListener("resize",draw);
 updateConfig();
-el("playPanel").hidden=true;el("motionPanel").hidden=false;
+el("playPanel").hidden=false;el("motionPanel").hidden=true;
 })();
