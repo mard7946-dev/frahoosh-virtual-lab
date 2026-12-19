@@ -87,7 +87,7 @@ function draw(){
   ctx.fillStyle="#9cb5c1";ctx.font="14px Vazirmatn";ctx.fillText("مسیر حرکت: "+({spiral:"مارپیچی",triangle:"مثلثی",circle:"دایره‌ای"}[cfg.path]),28,38);
  }
 }
-function timerText(t){const m=Math.floor(t/60),s=t-m*60;return fa(m).padStart(2,"۰")+":"+fa(s).padStart(5,"۰");}
+function timerText(t){const m=Math.floor(t/60),s=(t-m*60).toFixed(2).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]).replace(".", "٫");return fa(m).padStart(2,"۰")+":"+s.padStart(5,"۰");}
 function formatTime(t){return fa(t)+" ثانیه";}
 function updateClock(){set("motionTimer",timerText(elapsed));}
 function resetView(){
@@ -137,6 +137,7 @@ function makeMission(d,T){
    {key:"speed",q:"تندی متوسط نسبی دو متحرک نسبت به یکدیگر چند متر بر ثانیه است؟",unit:"m/s",value:relDistance/T,hint:"مسافت نسبی طی‌شده را بر زمان حرکت تقسیم کن؛ جهت را در تندی وارد نکن."},
    {key:"velocity",q:"اندازهٔ سرعت متوسط نسبی دو متحرک چند متر بر ثانیه است؟",unit:"m/s",value:Math.abs(relDx)/T,hint:"تغییر مکان نسبی را از اختلاف مکان‌های آغازین و پایانی به دست آور."},
    {key:"acceleration",q:"اندازهٔ شتاب متوسط نسبی دو متحرک چند متر بر مجذور ثانیه است؟",unit:"m/s²",value:Math.abs(rel1-rel0)/T,hint:"تغییر سرعت نسبی پایانی و آغازین را بر زمان تقسیم کن."},
+   {key:"origin",q:"فاصلهٔ متحرک A تا مبدأ مختصات در پایان حرکت چند متر است؟",unit:"m",value:Math.abs(d.end.xA),hint:"قدر مطلق مکان پایانی متحرک A را حساب کن."},
    {key:"separation",q:"فاصلهٔ دو متحرک در پایان حرکت چند متر است؟",unit:"m",value:Math.abs(d.end.xA-d.end.xB),hint:"اختلاف مکان پایانی A و B را به دست بیاور."}
   ];
  }
