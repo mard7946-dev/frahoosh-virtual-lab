@@ -8,9 +8,10 @@ const routes={
  zigzag:{points:[{x:0,z:0},{x:-18,z:30},{x:18,z:60},{x:0,z:90}]},
  return:{points:[{x:0,z:0},{x:0,z:30},{x:0,z:0}]}
 };
-let route=routes.straight,total=80,progress=0,elapsed=0,running=false,raf=0,last=0,state="ready";
+let route=routes.corner,total=80,progress=0,elapsed=0,running=false,raf=0,last=0,state="ready";
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z);
 const measure=points=>points.slice(1).reduce((sum,p,i)=>sum+distance(points[i],p),0);
+const stageFor=position=>{const lengths=route.points.slice(1).map((p,i)=>distance(route.points[i],p));const sum=lengths.reduce((a,b)=>a+b,0);let covered=0;for(let i=0;i<lengths.length;i++){covered+=lengths[i];if(position<total*covered/Math.max(sum,.001)-.0001)return i+1;}return lengths.length;};
 const duration=()=>Math.max(1,Math.min(600,Number($("routeDurationInput").value)||20));
 const requestedDistance=()=>Math.max(1,Math.min(500,Number($("routeDistanceInput").value)||80));
 function fmt(t){
@@ -47,6 +48,7 @@ function syncButtons(){
 function updateReadout(dt=0){
  const p=window.RouteWorld.getPointAt(progress);
  $("routeClock").textContent=fmt(elapsed);
+ $("routeStage").textContent="مرحله "+fa(stageFor(progress))+" از "+fa(route.points.length-1);
  $("routePosition").textContent="موقعیت: ("+fa(p.x)+", "+fa(p.z)+") متر";
  window.RouteWorld.update(progress,dt);
 }
@@ -104,7 +106,6 @@ function frame(ts){
  if(elapsed>=duration()-.0001){finish();}
  else raf=requestAnimationFrame(frame);
 }
-$("routePreset").addEventListener("change",()=>{if(!running){route=routes[$("routePreset").value]||routes.straight;applySettings();}});
 $("routeDistanceInput").addEventListener("change",e=>{e.target.value=requestedDistance();if(!running)applySettings();});
 $("routeDurationInput").addEventListener("change",e=>{e.target.value=duration();if(!running)applySettings();});
 $("routeVehicle").addEventListener("change",e=>{window.RouteWorld.setVehicle(e.target.value);if(!running)updateReadout();});
@@ -113,6 +114,6 @@ $("routePause").addEventListener("click",pause);
 $("routeStep").addEventListener("click",stepForward);
 $("routeStop").addEventListener("click",stopAndReset);
 $("routeAgain").addEventListener("click",()=>reset());
-route=routes[$("routePreset").value]||routes.straight;
+route=routes.corner;
 applySettings();
 })();
