@@ -16,8 +16,14 @@
   scene.fog=new THREE.Fog(0x9bc7dc,75,260);
   const camera=new THREE.PerspectiveCamera(58,1,.1,600);
   camera.position.set(0,7,13);
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}
+  catch(error){
+    host.innerHTML='<div class="route-world-error">مرورگر یا دستگاه امکان اجرای گرافیک سه‌بعدی را فراهم نکرد. لطفاً از مرورگر به‌روز استفاده کن.</div>';
+    window.RouteWorld={ready:false,setRoute:()=>0,setVehicle:()=>{},update:()=>{},getPointAt:()=>({x:0,z:0}),render:()=>{}};
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -93,12 +99,12 @@
       }
     }
   }
-  function makeRibbon(points,width,material,parent){
+  function makeRibbon(points,width,material,parent,height=.025){
     const positions=[],indices=[],uv=[];
     for(let i=0;i<points.length;i++){
       const p=points[i],t=curve.getTangentAt(Math.min(.9999,Math.max(.0001,i/(points.length-1)))).normalize();
       const n=v(t.z,0,-t.x).normalize();
-      positions.push(p.x+n.x*width/2,.025,p.z+n.z*width/2,p.x-n.x*width/2,.025,p.z-n.z*width/2);
+      positions.push(p.x+n.x*width/2,height,p.z+n.z*width/2,p.x-n.x*width/2,height,p.z-n.z*width/2);
       uv.push(0,i/10,1,i/10);
       if(i<points.length-1){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
     }
@@ -110,9 +116,9 @@
     while(routeRoot.children.length)routeRoot.remove(routeRoot.children[0]);
     if(!curve)return;
     const samples=Array.from({length:181},(_,i)=>curve.getPointAt(i/180));
-    makeRibbon(samples,15,sidewalkMat,routeRoot);
-    makeRibbon(samples,9,edgeMat,routeRoot);
-    makeRibbon(samples,7.4,roadMat,routeRoot);
+    makeRibbon(samples,15,sidewalkMat,routeRoot,.018);
+    makeRibbon(samples,9,edgeMat,routeRoot,.032);
+    makeRibbon(samples,7.4,roadMat,routeRoot,.046);
     for(let i=0;i<90;i+=2){
       const p=curve.getPointAt((i+.5)/90),t=curve.getTangentAt((i+.5)/90);
       const dash=addMesh(routeRoot,new THREE.BoxGeometry(.16,.035,1.45),lineMat,p.x,.075,p.z,false);
