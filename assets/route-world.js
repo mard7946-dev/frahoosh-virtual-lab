@@ -1,0 +1,221 @@
+/* Three-dimensional route world for Farahoosh Virtual Lab.
+ * Uses a pinned Three.js global loaded by games.html.
+ * All scene assets in this first slice are procedural meshes; no external model files.
+ */
+(()=> {
+  const THREE=window.THREE;
+  const host=document.getElementById("routeScene3d");
+  if(!host)return;
+  if(!THREE){
+    host.innerHTML='<div class="route-world-error">بارگذاری موتور سه‌بعدی انجام نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.</div>';
+    window.RouteWorld={ready:false,setRoute:()=>0,setVehicle:()=>{},update:()=>{},getPointAt:()=>({x:0,z:0}),render:()=>{}};
+    return;
+  }
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x9bc7dc);
+  scene.fog=new THREE.Fog(0x9bc7dc,75,260);
+  const camera=new THREE.PerspectiveCamera(58,1,.1,600);
+  camera.position.set(0,7,13);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;
+  host.appendChild(renderer.domElement);
+  const hemi=new THREE.HemisphereLight(0xe5f5ff,0x596a43,2.1);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xffedcf,3.0);
+  sun.position.set(-35,55,28);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;
+  sun.shadow.bias=-.0002;scene.add(sun);
+  const mat=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness});
+  const grassMat=mat(0x628c54),roadMat=mat(0x303a40),edgeMat=mat(0xc5c5b9),lineMat=mat(0xf4e6a8);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),grassMat);
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+  const hillMat=mat(0x78966c);
+  for(let i=0;i<9;i++){
+    const hill=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),hillMat);
+    hill.scale.set(18+i%3*8,5+i%4*2,13+i%2*9);
+    hill.position.set((i-4)*43,1,-125-(i%3)*20);hill.receiveShadow=true;scene.add(hill);
+  }
+  const worldRoot=new THREE.Group();scene.add(worldRoot);
+  const routeRoot=new THREE.Group();scene.add(routeRoot);
+  const actorRoot=new THREE.Group();scene.add(actorRoot);
+  let curve=null,pathLength=0,actor=null,vehicle="walk",walkRig=null,vehicleRig=null,clock=0;
+  let cameraYaw=0,cameraDistance=10,dragging=false,lastPointer=null;
+  const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+  function addMesh(parent,geometry,material,x=0,y=0,z=0,cast=true){
+    const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;
+  }
+  function makeTree(parent,x,z,scale=1){
+    const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);parent.add(g);
+    addMesh(g,new THREE.CylinderGeometry(.13,.2,1.35,8),mat(0x705039),0,.68,0);
+    addMesh(g,new THREE.ConeGeometry(.9,2.2,9),mat(0x356b42),0,2.15,0);
+    addMesh(g,new THREE.ConeGeometry(.67,1.7,9),mat(0x477f4b),0,2.85,0);
+  }
+  function makeHouse(parent,x,z,rotation=0){
+    const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;parent.add(g);
+    const wall=mat([0xd8cbb1,0xc8d7d4,0xe0d5c7][Math.floor(Math.abs(x+z))%3]);
+    addMesh(g,new THREE.BoxGeometry(6,3.2,5),wall,0,1.6,0);
+    const roof=addMesh(g,new THREE.ConeGeometry(4.5,2.2,4),mat(0x765346),0,4.2,0);
+    roof.rotation.y=Math.PI/4;
+    for(const wx of [-1.8,1.8]){
+      addMesh(g,new THREE.BoxGeometry(.85,1,.08),mat(0x5b9bb1),wx,2,2.54);
+      addMesh(g,new THREE.BoxGeometry(.95,.1,.12),mat(0xf1ead9),wx,2,2.6);
+    }
+    addMesh(g,new THREE.BoxGeometry(1,2,.12),mat(0x614d3c),0,1,2.57);
+  }
+  function buildEnvironment(){
+    while(worldRoot.children.length)worldRoot.remove(worldRoot.children[0]);
+    for(let i=0;i<26;i++){
+      const z=-18-i*9;
+      makeTree(worldRoot,-15-(i%3)*2,z,.8+(i%4)*.12);
+      if(i%2===0)makeTree(worldRoot,16+(i%4),z-3,.9+(i%3)*.14);
+      if(i%6===1)makeHouse(worldRoot,-27,z-10,(i%2)*.12);
+      if(i%8===4)makeHouse(worldRoot,28,z-5,-.15);
+    }
+    const shoulderMat=mat(0xb5b3a5);
+    const sidewalkL=addMesh(worldRoot,new THREE.BoxGeometry(3,.16,280),shoulderMat,-5,.02,-115,false);
+    const sidewalkR=addMesh(worldRoot,new THREE.BoxGeometry(3,.16,280),shoulderMat,5,.02,-115,false);
+    sidewalkL.receiveShadow=sidewalkR.receiveShadow=true;
+    for(let i=0;i<13;i++){
+      const z=-12-i*19;
+      for(const x of [-7.3,7.3]){
+        const pole=addMesh(worldRoot,new THREE.CylinderGeometry(.07,.1,5,8),mat(0x4c5558),x,2.5,z);
+        const arm=addMesh(worldRoot,new THREE.BoxGeometry(.9,.08,.08),mat(0x4c5558),x+(x<0?.35:-.35),4.8,z);
+        addMesh(worldRoot,new THREE.SphereGeometry(.22,10,8),mat(0xffe6a1),x+(x<0?.7:-.7),4.72,z);
+      }
+    }
+  }
+  function makeRibbon(points,width,material,parent){
+    const positions=[],indices=[],uv=[];
+    for(let i=0;i<points.length;i++){
+      const p=points[i],t=curve.getTangentAt(Math.min(.9999,Math.max(.0001,i/(points.length-1)))).normalize();
+      const n=v(t.z,0,-t.x).normalize();
+      positions.push(p.x+n.x*width/2,.025,p.z+n.z*width/2,p.x-n.x*width/2,.025,p.z-n.z*width/2);
+      uv.push(0,i/10,1,i/10);
+      if(i<points.length-1){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
+    }
+    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();
+    const mesh=addMesh(parent,geo,material,0,0,0,false);mesh.material.side=THREE.DoubleSide;return mesh;
+  }
+  function buildRoad(){
+    while(routeRoot.children.length)routeRoot.remove(routeRoot.children[0]);
+    if(!curve)return;
+    const samples=Array.from({length:181},(_,i)=>curve.getPointAt(i/180));
+    makeRibbon(samples,9,edgeMat,routeRoot);
+    makeRibbon(samples,7.4,roadMat,routeRoot);
+    for(let i=0;i<90;i+=2){
+      const p=curve.getPointAt((i+.5)/90),t=curve.getTangentAt((i+.5)/90);
+      const dash=addMesh(routeRoot,new THREE.BoxGeometry(.16,.035,1.45),lineMat,p.x,.075,p.z,false);
+      dash.rotation.y=Math.atan2(-t.x,-t.z);
+    }
+    const start=curve.getPointAt(0),finish=curve.getPointAt(1);
+    const markerMat=mat(0x35d5b6);
+    addMesh(routeRoot,new THREE.CylinderGeometry(.17,.17,2.4,12),markerMat,start.x,1.2,start.z);
+    addMesh(routeRoot,new THREE.SphereGeometry(.42,16,12),mat(0xffd078),finish.x,1.15,finish.z);
+    const sign=addMesh(routeRoot,new THREE.BoxGeometry(1.3,.8,.08),mat(0x226b61),finish.x,2.5,finish.z);
+    sign.rotation.y=Math.PI;
+  }
+  function limb(parent,x,y,len,radius,material){
+    const pivot=new THREE.Group();pivot.position.set(x,y,0);parent.add(pivot);
+    addMesh(pivot,new THREE.CylinderGeometry(radius*.72,radius,len,10),material,0,-len/2,0);
+    addMesh(pivot,new THREE.SphereGeometry(radius,10,8),material,0,-len,0);
+    return pivot;
+  }
+  function makeHuman(parent,seated=false){
+    const g=new THREE.Group();parent.add(g);
+    const skin=mat(0xd4a17d),shirt=mat(0x287a91),pants=mat(0x263b58),shoe=mat(0x252a30);
+    addMesh(g,new THREE.BoxGeometry(.62,.72,.34),shirt,0,1.35,0);
+    addMesh(g,new THREE.SphereGeometry(.24,18,14),skin,0,1.95,0);
+    addMesh(g,new THREE.CylinderGeometry(.19,.21,.12,12),mat(0x283b48),0,2.15,0);
+    const arms=[limb(g,-.39,1.6,.57,.095,shirt),limb(g,.39,1.6,.57,.095,shirt)];
+    const legs=[limb(g,-.18,.99,.62,.12,pants),limb(g,.18,.99,.62,.12,pants)];
+    legs.forEach((leg,i)=>addMesh(leg,new THREE.BoxGeometry(.2,.13,.36),shoe,0,-.64,-.08));
+    if(seated){g.position.set(0,.15,.25);g.rotation.x=.22;legs[0].rotation.x=-1.05;legs[1].rotation.x=-1.05;}
+    return {group:g,arms,legs};
+  }
+  function makeBike(){
+    const g=new THREE.Group(),metal=mat(0xd6e0e3,.45),rubber=mat(0x20262b),seat=mat(0x282e34);
+    const wheelA=addMesh(g,new THREE.TorusGeometry(.43,.055,10,24),rubber,0,.52,-.82);wheelA.rotation.x=Math.PI/2;
+    const wheelB=addMesh(g,new THREE.TorusGeometry(.43,.055,10,24),rubber,0,.52,.82);wheelB.rotation.x=Math.PI/2;
+    const rod=(a,b,r=.045)=>{const d=new THREE.Vector3().subVectors(b,a);const m=addMesh(g,new THREE.CylinderGeometry(r,r,d.length(),8),metal,...a.clone().add(b).multiplyScalar(.5).toArray());m.quaternion.setFromUnitVectors(v(0,1,0),d.normalize());};
+    const rear=v(0,.52,.82),front=v(0,.52,-.82),crank=v(0,.48,.05),top=v(0,1.12,-.48);
+    rod(rear,crank);rod(crank,front);rod(rear,top);rod(top,front);rod(rear,top,.035);
+    addMesh(g,new THREE.BoxGeometry(.34,.08,.2),seat,0,1.18,.2);
+    rod(front,v(0,1.12,-.95),.035);addMesh(g,new THREE.BoxGeometry(.65,.07,.1),metal,0,1.12,-.95);
+    return {group:g,wheels:[wheelA,wheelB]};
+  }
+  function makeCar(){
+    const g=new THREE.Group(),body=mat(0x2e7893,.48),glass=mat(0x9fc8d6,.25),rubber=mat(0x202327);
+    addMesh(g,new THREE.BoxGeometry(2,0.75,3.7),body,0,.72,0);
+    addMesh(g,new THREE.BoxGeometry(1.55,.8,1.9),glass,0,1.42,.15);
+    addMesh(g,new THREE.BoxGeometry(1.85,.16,1.1),body,0,1.05,-1.05);
+    const wheels=[];
+    for(const x of [-1.02,1.02])for(const z of [-1.15,1.15]){
+      const w=addMesh(g,new THREE.CylinderGeometry(.39,.39,.2,18),rubber,x,.43,z);w.rotation.z=Math.PI/2;wheels.push(w);
+    }
+    for(const x of [-.65,.65])addMesh(g,new THREE.BoxGeometry(.28,.18,.06),mat(0xffefc2),x,.82,-1.88);
+    return {group:g,wheels};
+  }
+  function clearActor(){while(actorRoot.children.length)actorRoot.remove(actorRoot.children[0]);actor=null;walkRig=null;vehicleRig=null;}
+  function setVehicle(kind){
+    vehicle=kind;clearActor();
+    if(kind==="car"){vehicleRig=makeCar();actor=vehicleRig.group;actorRoot.add(actor);}
+    else if(kind==="bike"){vehicleRig=makeBike();actor=vehicleRig.group;actorRoot.add(actor);walkRig=makeHuman(actor,true);}
+    else {walkRig=makeHuman(actorRoot,false);actor=walkRig.group;}
+    if(curve)update(0,0);
+  }
+  function setRoute(rawPoints){
+    const pts=rawPoints.map(p=>v(p.x,0,-p.z));
+    curve=new THREE.CatmullRomCurve3(pts,false,"centripetal",.25);
+    pathLength=curve.getLength();
+    buildRoad();
+    if(actor)update(0,0);
+    return pathLength;
+  }
+  function getPointAt(distance){
+    if(!curve)return{x:0,z:0};
+    const p=curve.getPointAt(Math.max(0,Math.min(1,distance/Math.max(pathLength,.001))));
+    return{x:p.x,z:-p.z};
+  }
+  function update(distance,dt=0){
+    if(!curve||!actor)return;
+    clock+=dt;
+    const t=Math.max(0,Math.min(1,distance/Math.max(pathLength,.001)));
+    const p=curve.getPointAt(t),tan=curve.getTangentAt(Math.min(.9999,Math.max(.0001,t))).normalize();
+    actor.position.set(p.x,0,p.z);
+    actor.rotation.y=Math.atan2(-tan.x,-tan.z);
+    if(walkRig){
+      const swing=Math.sin(clock*8.5)*.55;
+      if(vehicle==="walk"){
+        walkRig.legs[0].rotation.x=swing;walkRig.legs[1].rotation.x=-swing;
+        walkRig.arms[0].rotation.x=-swing*.7;walkRig.arms[1].rotation.x=swing*.7;
+      }else{
+        walkRig.legs[0].rotation.x=-1.05+Math.sin(clock*8)*.16;
+        walkRig.legs[1].rotation.x=-1.05-Math.sin(clock*8)*.16;
+        if(vehicleRig?.wheels)vehicleRig.wheels.forEach(w=>w.rotation.x+=dt*8);
+      }
+    }
+    if(vehicle==="car"&&vehicleRig?.wheels)vehicleRig.wheels.forEach(w=>w.rotation.x+=dt*6);
+    const behind=v(-tan.x,0,-tan.z);
+    const desired=p.clone().add(behind.multiplyScalar(cameraDistance)).add(v(0,5.1,0));
+    if(cameraYaw)desired.applyAxisAngle(v(0,1,0),cameraYaw,p);
+    camera.position.lerp(desired,.12);
+    camera.lookAt(p.clone().add(v(0,1.15,0)));
+  }
+  function resize(){
+    const w=Math.max(320,host.clientWidth),h=Math.max(300,host.clientHeight);
+    camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+  }
+  function render(){renderer.render(scene,camera);requestAnimationFrame(render);}
+  renderer.domElement.addEventListener("pointerdown",e=>{dragging=true;lastPointer={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);});
+  renderer.domElement.addEventListener("pointermove",e=>{if(!dragging||!lastPointer)return;cameraYaw+=(e.clientX-lastPointer.x)*.004;cameraDistance=Math.max(7,Math.min(17,cameraDistance+(e.clientY-lastPointer.y)*.025));lastPointer={x:e.clientX,y:e.clientY};});
+  const stopDrag=()=>{dragging=false;lastPointer=null;};
+  renderer.domElement.addEventListener("pointerup",stopDrag);renderer.domElement.addEventListener("pointercancel",stopDrag);
+  buildEnvironment();setVehicle("walk");resize();window.addEventListener("resize",resize);requestAnimationFrame(render);
+  window.RouteWorld={ready:true,setRoute,setVehicle,update,getPointAt,render:()=>renderer.render(scene,camera)};
+})();
