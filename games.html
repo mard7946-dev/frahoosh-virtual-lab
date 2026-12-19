@@ -53,6 +53,7 @@
     <option value="zigzag">مسیر ۳ · حرکت زیگزاگی</option>
     <option value="return">مسیر ۴ · رفت و برگشت</option>
    </select>
+   <label for="routeVehicle">شیوه حرکت<select id="routeVehicle"><option value="walk">پیاده</option><option value="bike">دوچرخه</option><option value="car">خودرو</option></select></label>
   </div>
   <article class="route-brief" id="routeBrief" aria-live="polite">
    <span class="eyebrow">پیش از شروع، بخوان</span><h4 id="routeBriefTitle">حرکت مستقیم</h4>
@@ -62,7 +63,7 @@
   </article>
   <div class="route-scene-wrap">
    <div class="route-scene-top"><span>🌐 شبیه‌ساز سه‌بعدی مسیر</span><span id="routeStatus">منتظر شروع آزمایش</span></div>
-   <canvas id="routeCanvas" width="1000" height="460" aria-label="نمای سه‌بعدی حرکت پژوهشگر در مسیر انتخاب‌شده"></canvas>
+   <div id="routeScene3d" role="img" aria-label="محیط سه‌بعدی جاده و پژوهشگر متحرک"></div>
    <div class="route-clock"><span>زمان سپری‌شده</span><strong id="routeClock">۰۰:۰۰٫۰</strong><span id="routePosition">موقعیت: نقطهٔ شروع</span></div>
   </div>
   <div class="route-controls"><button id="routeStart" type="button">▶ شروع آزمایش</button><button id="routeAgain" type="button" class="route-clear" hidden>↻ اجرای دوباره / انتخاب مسیر دیگر</button></div>
@@ -82,5 +83,5 @@
 <footer><span>فراهوش نوین</span><span>بازی کن، بیازما، یاد بگیر</span><a href="index.html">ورود به میز آزمایشگاه</a></footer>
 </main>
 </div>
-<script src="assets/games.js"></script><script src="assets/motion-game.js"></script><script src="assets/route-game.js"></script>
+<script src="assets/games.js"></script><script src="assets/motion-game.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="assets/route-world.js"></script><script src="assets/route-game.js"></script>
 </body></html>
