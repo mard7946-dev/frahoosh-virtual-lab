@@ -4,51 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081522">
-<title>سفر سه‌بعدی پژوهشگر | فراهوش نوین</title>
+<title>آزمایشگاه سه‌بعدی حرکت | فراهوش نوین</title>
 <link rel="stylesheet" href="assets/games.css">
 <link rel="stylesheet" href="assets/route-game.css">
 </head>
 <body>
 <main class="route-only-page">
   <section class="route-quest" aria-label="آزمایشگاه سه‌بعدی حرکت">
-    <div class="route-quest-head">
+    <header class="route-quest-head">
       <div>
         <span class="eyebrow">FARAHOOSH · 3D MOTION LAB</span>
-        <h3>سفر سه‌بعدی پژوهشگر</h3>
-        <p>مسیر و وسیله را انتخاب کن و حرکت را در محیط سه‌بعدی مشاهده کن.</p>
+        <h3>آزمایشگاه سه‌بعدی حرکت</h3>
+        <p>مسیر، مسافت و زمان را تنظیم کن و حرکت پژوهشگر را در محیط سه‌بعدی بررسی کن.</p>
       </div>
-      <span class="route-badge">آزمایش تعاملی حرکت</span>
-    </div>
+      <span class="route-badge">محیط آزمایش سه‌بعدی</span>
+    </header>
 
-    <div class="route-selector">
-      <label for="routePreset">مسیر آزمایش
+    <section class="route-lab-controls" aria-label="تنظیمات آزمایش">
+      <div class="route-lab-control">
+        <label for="routePreset">مسیر حرکت</label>
         <select id="routePreset">
-          <option value="straight">مسیر ۱ · مستقیم</option>
-          <option value="corner">مسیر ۲ · دو مرحله‌ای (L)</option>
-          <option value="zigzag">مسیر ۳ · زیگزاگی</option>
-          <option value="return">مسیر ۴ · رفت و برگشت</option>
+          <option value="straight">مستقیم</option>
+          <option value="corner">دو مرحله‌ای (L)</option>
+          <option value="zigzag">زیگزاگی</option>
+          <option value="return">رفت و برگشت</option>
         </select>
-      </label>
-      <label for="routeVehicle">وسیله حرکت
+      </div>
+      <div class="route-lab-control">
+        <label for="routeVehicle">نوع حرکت</label>
         <select id="routeVehicle">
-          <option value="walk">پیاده</option>
-          <option value="bike">دوچرخه</option>
+          <option value="walk">پیاده‌روی</option>
+          <option value="bike">دوچرخه‌سواری</option>
           <option value="car">خودرو</option>
         </select>
-      </label>
-    </div>
-
-    <article class="route-brief" id="routeBrief" aria-live="polite">
-      <span class="eyebrow">راهنمای مسیر</span>
-      <h4 id="routeBriefTitle">حرکت مستقیم</h4>
-      <p id="routeBriefText">پژوهشگر از نقطه شروع در یک راستا حرکت می‌کند.</p>
-      <div class="route-facts">
-        <span>مسافت مسیر: <b id="routeDistanceFact">۸۰ متر</b></span>
-        <span>زمان اجرای آزمایش: <b id="routeDurationFact">۲۰ ثانیه</b></span>
-        <span>سرعت حرکت: <b>۴ متر بر ثانیه</b></span>
       </div>
-      <p class="route-learning" id="routeLearning">نکته علمی: در حرکت مستقیم و بدون تغییر جهت، اندازه جابه‌جایی با مسافت برابر است.</p>
-    </article>
+      <div class="route-lab-control">
+        <label for="routeDistanceInput">مسافت حرکت (متر)</label>
+        <input id="routeDistanceInput" type="number" min="1" max="500" step="1" value="80" inputmode="decimal">
+      </div>
+      <div class="route-lab-control">
+        <label for="routeDurationInput">زمان حرکت (ثانیه)</label>
+        <input id="routeDurationInput" type="number" min="1" max="600" step="1" value="20" inputmode="decimal">
+      </div>
+      <div class="route-lab-summary" aria-live="polite">
+        <span>تندی محاسبه‌شده</span>
+        <strong id="routeSpeedFact">۴ متر بر ثانیه</strong>
+      </div>
+    </section>
 
     <div class="route-scene-wrap">
       <div class="route-scene-top">
@@ -67,23 +69,7 @@
       <button id="routeStart" type="button">▶ شروع حرکت</button>
       <button id="routeAgain" type="button" class="route-clear" hidden>↻ اجرای دوباره</button>
     </div>
-    <p class="route-hint" id="routeHint">وسیله و مسیر را انتخاب کن و سپس شروع حرکت را بزن.</p>
-
-    <div class="route-mission" id="routeMission" hidden>
-      <div>
-        <span class="eyebrow">مأموریت علمی</span>
-        <h4 id="routeQuestion">—</h4>
-        <p id="routeQuestionHint">با توجه به حرکت مشاهده‌شده پاسخ بده.</p>
-      </div>
-      <form id="routeAnswerForm">
-        <label for="routeAnswer">پاسخ تو <small id="routeUnit"></small></label>
-        <div>
-          <input id="routeAnswer" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن">
-          <button type="submit">بررسی پاسخ</button>
-        </div>
-        <output id="routeFeedback" aria-live="polite"></output>
-      </form>
-    </div>
+    <p class="route-hint" id="routeHint">تنظیمات آزمایش را مشخص کن و شروع حرکت را بزن. برای تغییر زاویه دید، صحنه سه‌بعدی را لمس و جابه‌جا کن.</p>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
