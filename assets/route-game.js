@@ -34,7 +34,8 @@ function applySettings(){
 function lockControls(locked){
  ["routePreset","routeVehicle","routeDistanceInput","routeDurationInput"].forEach(id=>$(id).disabled=locked);
 }
-function setStatus(value){setStatus(value;const panel=$("experimenterControlStatus");if(panel)panel.textContent=value;}\nfunction syncButtons(){
+function setStatus(value){$("routeStatus").textContent=value;const panel=$("experimenterControlStatus");if(panel)panel.textContent=value;}
+function syncButtons(){
  $("routeStart").disabled=running;
  $("routeStart").textContent=progress>0?"▶ ادامه حرکت":"▶ شروع حرکت";
  $("routePause").disabled=!running;
