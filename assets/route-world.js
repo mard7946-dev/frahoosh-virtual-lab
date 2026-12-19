@@ -51,7 +51,7 @@
   const propRoot=new THREE.Group();scene.add(propRoot);
   const actorRoot=new THREE.Group();scene.add(actorRoot);
   let curve=null,pathLength=0,actor=null,vehicle="walk",walkRig=null,vehicleRig=null,clock=0;
-  let cameraYaw=0,cameraDistance=10,dragging=false,lastPointer=null;
+  let cameraYaw=2.2,cameraDistance=10,dragging=false,lastPointer=null;
   const v=(x,y,z)=>new THREE.Vector3(x,y,z);
   function addMesh(parent,geometry,material,x=0,y=0,z=0,cast=true){
     const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;
