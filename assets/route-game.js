@@ -81,6 +81,5 @@ $("routeAnswerForm").addEventListener("submit",e=>{
  $("routeFeedback").textContent=ok?"آفرین! پاسخ درست است: "+fa(mission.value)+" "+mission.unit:"پاسخ دقیق نیست؛ راهنمای محاسبه را بخوان و دوباره تلاش کن.";
  $("routeFeedback").className=ok?"":"error";
 });
-try{const p=JSON.parse(sessionStorage.getItem("frahooshStudent")||"null");if(p&&p.name){const n=document.createElement("span");n.className="student-greeting";n.textContent="پژوهشگر: "+p.name+" · "+p.grade+" / کلاس "+p.className;document.querySelector(".games-topbar").appendChild(n)}}catch(_){}
 setBrief();
 })();
