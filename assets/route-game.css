@@ -18,6 +18,7 @@
 .route-world-error{height:100%;min-height:360px;display:grid;place-items:center;padding:24px;color:#ffe0a6;text-align:center;line-height:2}
 .route-clock{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:#10283b;color:#a9c0cc;font-size:11px}
 .route-clock strong{font-size:17px;color:#6ce7d0;font-variant-numeric:tabular-nums}
+#routeStage{padding:5px 9px;border:1px solid #397b70;border-radius:20px;background:#0b292d;color:#8ce8d3;font-weight:800;white-space:nowrap}
 .route-controls{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 6px}
 .route-controls button,.route-mission button{border:0;border-radius:9px;padding:11px 17px;background:linear-gradient(110deg,#55dfc7,#80e3b3);color:#08282b;font:800 12px Vazirmatn;cursor:pointer}
 .route-controls .route-clear{background:#26394a;color:#c3d5dd;border:1px solid #40576a}
