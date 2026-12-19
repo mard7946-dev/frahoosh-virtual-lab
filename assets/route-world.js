@@ -223,11 +223,16 @@
     const w=Math.max(320,host.clientWidth),h=Math.max(300,host.clientHeight);
     camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
   }
-  function render(){renderer.render(scene,camera);requestAnimationFrame(render);}
+  function render(){
+    if(host.offsetParent!==null)renderer.render(scene,camera);
+    requestAnimationFrame(render);
+  }
   renderer.domElement.addEventListener("pointerdown",e=>{dragging=true;lastPointer={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);});
   renderer.domElement.addEventListener("pointermove",e=>{if(!dragging||!lastPointer)return;cameraYaw+=(e.clientX-lastPointer.x)*.004;cameraDistance=Math.max(7,Math.min(17,cameraDistance+(e.clientY-lastPointer.y)*.025));lastPointer={x:e.clientX,y:e.clientY};});
   const stopDrag=()=>{dragging=false;lastPointer=null;};
   renderer.domElement.addEventListener("pointerup",stopDrag);renderer.domElement.addEventListener("pointercancel",stopDrag);
-  buildEnvironment();setVehicle("walk");resize();window.addEventListener("resize",resize);requestAnimationFrame(render);
+  buildEnvironment();setVehicle("walk");resize();window.addEventListener("resize",resize);
+  if("ResizeObserver" in window){const observer=new ResizeObserver(resize);observer.observe(host);}
+  requestAnimationFrame(render);
   window.RouteWorld={ready:true,setRoute,setVehicle,update,getPointAt,render:()=>renderer.render(scene,camera)};
 })();
