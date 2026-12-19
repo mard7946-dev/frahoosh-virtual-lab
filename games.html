@@ -65,13 +65,23 @@
       </div>
     </div>
 
-    <div class="route-controls" aria-label="کنترل حرکت آزمایش">
-      <button id="routeStart" type="button">▶ شروع حرکت</button>
-      <button id="routePause" type="button" class="route-clear" disabled>Ⅱ توقف موقت</button>
-      <button id="routeStep" type="button" class="route-clear" disabled>⏭ گام بعدی (۱ ثانیه)</button>
-      <button id="routeStop" type="button" class="route-clear" disabled>■ توقف و بازنشانی</button>
-      <button id="routeAgain" type="button" class="route-clear" hidden>↻ اجرای دوباره</button>
-    </div>
+    <section class="experimenter-console" aria-label="پنل کنترل آزمایشگر">
+      <div class="experimenter-console-head">
+        <div>
+          <span class="experimenter-console-kicker">EXPERIMENTER PANEL</span>
+          <h4>🎛 کنترل آزمایشگر</h4>
+          <p>حرکت پژوهشگر را مستقیماً کنترل کن؛ هر زمان خواستی مکث کن، ادامه بده یا مرحله‌ای حرکت کن.</p>
+        </div>
+        <span class="experimenter-live-status" id="experimenterControlStatus">آماده کنترل</span>
+      </div>
+      <div class="route-controls" aria-label="دکمه‌های کنترل حرکت">
+        <button id="routeStart" type="button">▶ شروع حرکت</button>
+        <button id="routePause" type="button" class="route-clear" disabled>Ⅱ توقف موقت</button>
+        <button id="routeStep" type="button" class="route-clear" disabled>⏭ گام بعدی (۱ ثانیه)</button>
+        <button id="routeStop" type="button" class="route-clear" disabled>■ توقف و بازنشانی</button>
+        <button id="routeAgain" type="button" class="route-clear" hidden>↻ اجرای دوباره</button>
+      </div>
+    </section>
     <p class="route-hint" id="routeHint">تنظیمات آزمایش را مشخص کن و شروع حرکت را بزن. برای تغییر زاویه دید، صحنه سه‌بعدی را لمس و جابه‌جا کن.</p>
   </section>
 </main>
