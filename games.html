@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
+<title>بازی‌های آزمایشگاهی | فراهوش نوین</title>
+<link rel="stylesheet" href="assets/games.css">
+</head>
+<body>
+<div class="games-shell">
+<header class="games-topbar">
+ <a class="brand" href="index.html"><span class="brand-mark">F<span>+</span></span><span><b>فراهوش LAB</b><small>آزمایشگاه مجازی نوین</small></span></a>
+ <div class="top-title"><i></i><span><b>بازی‌های آزمایشگاهی</b><small>یادگیری از مسیر تجربه و بازی</small></span></div>
+ <a class="back-link" href="index.html">بازگشت به آزمایشگاه <span>←</span></a>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">LEARN · PLAY · DISCOVER</span><h1>باهوش بازی کن؛<br><em>دانشمندانه کشف کن!</em></h1><p>در چالش‌های کوتاه آزمایشگاهی شرکت کن، امتیاز بگیر و مهارت علمی خودت را محک بزن.</p><div class="hero-stats"><div><b id="totalScore">۰</b><small>امتیاز کل این نشست</small></div><div><b id="gamesPlayed">۰</b><small>بازی انجام‌شده</small></div><div><b>۴</b><small>بازی آموزشی</small></div></div></div>
+ <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="flask"><span></span></div><div class="spark s1">✦</div><div class="spark s2">＋</div><div class="spark s3">•</div><div class="hero-tag">SCIENCE<br>QUEST</div></div>
+</section>
+<section class="game-area">
+ <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR CHALLENGE</span><h2>کدام چالش را انتخاب می‌کنی؟</h2></div><span class="level-note">مناسب دانش‌آموزان پایه‌های هفتم تا نهم</span></div>
+ <div class="game-grid">
+  <button class="game-card active" data-game="tools"><span class="game-icon cyan">⚗</span><span class="game-meta">چالش ۰۱ · شناخت تجهیزات</span><b>کارآگاه ابزارها</b><small>وسیله مناسب هر آزمایش را پیدا کن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+  <button class="game-card" data-game="predict"><span class="game-icon gold">⌁</span><span class="game-meta">چالش ۰۲ · پیش‌بینی علمی</span><b>دانشمند پیش‌بین</b><small>نتیجه آزمایش را قبل از اجرا حدس بزن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+  <button class="game-card" data-game="safety"><span class="game-icon coral">✚</span><span class="game-meta">چالش ۰۳ · ایمنی آزمایشگاه</span><b>نگهبان آزمایشگاه</b><small>رفتار درست و ایمن را انتخاب کن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+  <button class="game-card" data-game="mix"><span class="game-icon violet">◈</span><span class="game-meta">چالش ۰۴ · جداسازی مواد</span><b>معمای جداسازی</b><small>برای جدا کردن مخلوط‌ها روش مناسب را پیدا کن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+ </div>
+</section>
+<section class="play-panel" id="playPanel">
+ <div class="play-head"><div><span class="eyebrow" id="gameEyebrow">CHALLENGE 01</span><h2 id="gameTitle">کارآگاه ابزارها</h2></div><div class="round-info"><span id="roundLabel">پرسش ۱ از ۵</span><span class="score-pill">امتیاز: <b id="roundScore">۰</b></span></div></div>
+ <div class="progress-track"><span id="progressBar"></span></div>
+ <div class="question-box"><span class="question-label">مأموریت تو</span><h3 id="questionText">برای اندازه‌گیری شدت جریان الکتریکی در مدار از کدام وسیله استفاده می‌کنیم؟</h3><div class="question-hint" id="questionHint">به کاربرد هر وسیله در آزمایش فکر کن.</div></div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="play-actions"><button id="nextBtn" disabled>پرسش بعدی <span>←</span></button><button class="reset-btn" id="restartBtn">شروع دوباره</button></div>
+</section>
+<footer><span>فراهوش نوین</span><span>بازی کن، بیازما، یاد بگیر</span><a href="index.html">ورود به میز آزمایشگاه</a></footer>
+</main>
+</div>
+<script src="assets/games.js"></script>
+</body></html>
