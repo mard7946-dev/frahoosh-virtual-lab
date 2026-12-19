@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
+<title>بازی‌های آزمایشگاهی | فراهوش نوین</title>
+<link rel="stylesheet" href="assets/games.css">
+</head>
+<body>
+<div class="games-shell">
+<header class="games-topbar">
+ <a class="brand" href="index.html"><span class="brand-mark">F<span>+</span></span><span><b>فراهوش LAB</b><small>آزمایشگاه مجازی نوین</small></span></a>
+ <div class="top-title"><i></i><span><b>بازی‌های آزمایشگاهی</b><small>یادگیری از مسیر تجربه و بازی</small></span></div>
+ <a class="back-link" href="index.html">بازگشت به آزمایشگاه <span>←</span></a>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">LEARN · PLAY · DISCOVER</span><h1>باهوش بازی کن؛<br><em>دانشمندانه کشف کن!</em></h1><p>در چالش‌های کوتاه آزمایشگاهی شرکت کن، امتیاز بگیر و مهارت علمی خودت را محک بزن.</p><div class="hero-stats"><div><b id="totalScore">۰</b><small>امتیاز کل این نشست</small></div><div><b id="gamesPlayed">۰</b><small>بازی انجام‌شده</small></div><div><b>۴</b><small>بازی آموزشی</small></div></div></div>
+ <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="flask"><span></span></div><div class="spark s1">✦</div><div class="spark s2">＋</div><div class="spark s3">•</div><div class="hero-tag">SCIENCE<br>QUEST</div></div>
+</section>
+<section class="game-area">
+ <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR CHALLENGE</span><h2>کدام چالش را انتخاب می‌کنی؟</h2></div><span class="level-note">مناسب دانش‌آموزان پایه‌های هفتم تا نهم</span></div>
+ <div class="game-grid">
+  <button class="game-card active" data-game="motion"><span class="game-icon cyan">↝</span><span class="game-meta">چالش ۰۱ · حرکت و سینماتیک</span><b>آزمایشگاه حرکت</b><small>مسیر حرکت را اجرا کن، زمان بگیر و محاسبه کن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+  <button class="game-card" data-game="predict"><span class="game-icon gold">⌁</span><span class="game-meta">چالش ۰۲ · پیش‌بینی علمی</span><b>دانشمند پیش‌بین</b><small>نتیجه آزمایش را قبل از اجرا حدس بزن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+  <button class="game-card" data-game="safety"><span class="game-icon coral">✚</span><span class="game-meta">چالش ۰۳ · ایمنی آزمایشگاه</span><b>نگهبان آزمایشگاه</b><small>رفتار درست و ایمن را انتخاب کن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+  <button class="game-card" data-game="mix"><span class="game-icon violet">◈</span><span class="game-meta">چالش ۰۴ · جداسازی مواد</span><b>معمای جداسازی</b><small>برای جدا کردن مخلوط‌ها روش مناسب را پیدا کن.</small><span class="play-label">شروع بازی <i>←</i></span></button>
+ </div>
+</section>
+<section class="motion-panel" id="motionPanel" hidden>
+ <div class="motion-head"><div><span class="eyebrow">KINEMATICS LAB · CHALLENGE 01</span><h2>آزمایشگاه حرکت</h2><p>متحرک را تنظیم کن، حرکت را اجرا کن و داده‌های آزمایش را تحلیل کن.</p></div><span class="motion-level">سطح قابل تنظیم · علوم نهم</span></div>
+ <div class="motion-controls">
+  <label>نوع مسیر<select id="motionPath"><option value="spiral">مارپیچی</option><option value="triangle">مثلثی</option><option value="circle">دایره‌ای</option></select></label>
+  <label id="fractionWrap">مقدار حرکت دایره‌ای<select id="circleFraction"><option value="1">یک دور کامل</option><option value=".5">نیم‌دور</option><option value=".75">سه‌چهارم دور</option><option value=".25">یک‌چهارم دور</option></select></label>
+  <label>موقعیت آغاز نسبت به مبدأ<select id="originPosition"><option value="-5">قبل از صفر (۵− متر)</option><option value="0" selected>روی صفر</option><option value="5">بعد از صفر (۵+ متر)</option></select></label>
+  <label>وضعیت سطح<select id="frictionMode"><option value="none">بدون اصطکاک</option><option value="friction">با اصطکاک</option></select></label>
+  <label class="check-setting"><input id="dualMode" type="checkbox"> اجرای دو متحرک و سرعت نسبی</label>
+  <label id="directionWrap" hidden>جهت حرکت دو متحرک<select id="dualDirection"><option value="same">هم‌جهت</option><option value="opposite">خلاف‌جهت</option></select></label>
+ </div>
+ <div class="motion-stage"><div class="stage-top"><span><i></i> سکوی شبیه‌سازی حرکت</span><span id="motionStatus">آماده اجرا</span></div><canvas id="motionCanvas" width="1100" height="390" aria-label="نمایش مسیر و حرکت متحرک"></canvas><div class="stage-bottom"><span>مبدأ مختصات: <b id="originReadout">۰ متر</b></span><span>زمان سپری‌شده: <b class="timer" id="motionTimer">۰۰:۰۰٫۰۰</b></span></div></div>
+ <div class="motion-actions"><button id="motionStart">▶ شروع حرکت و زمان‌سنج</button><button id="motionReset" class="reset-btn">بازنشانی آزمایش</button><span id="motionNote">با فشردن شروع، زمان‌سنج هم‌زمان با حرکت فعال می‌شود.</span></div>
+ <div class="motion-data"><div class="data-heading"><div><span class="eyebrow">MEASURED DATA</span><h3>داده‌های ثبت‌شده در آزمایش</h3></div><span>مقادیر اندازه‌گیری‌شده؛ نه پاسخ نهایی</span></div>
+ <div id="singleData" class="data-grid"><div><small>طول مسیر طی‌شده</small><b id="dataDistance">—</b></div><div><small>زمان حرکت</small><b id="dataTime">—</b></div><div><small>مکان آغازین x₀</small><b id="dataX0">—</b></div><div><small>مکان پایانی x</small><b id="dataXf">—</b></div><div><small>مکان پایانی y</small><b id="dataYf">—</b></div><div><small>سرعت آغازین (x,y)</small><b id="dataVi">—</b></div><div><small>سرعت پایانی (x,y)</small><b id="dataVf">—</b></div></div>
+ <div id="dualData" class="data-grid" hidden><div><small>زمان حرکت</small><b id="dualTime">—</b></div><div><small>مکان آغازین A</small><b id="dualX0A">—</b></div><div><small>مکان آغازین B</small><b id="dualX0B">—</b></div><div><small>مکان پایانی A</small><b id="dualXfA">—</b></div><div><small>مکان پایانی B</small><b id="dualXfB">—</b></div><div><small>سرعت آغازین A و B</small><b id="dualVi">—</b></div><div><small>سرعت پایانی A و B</small><b id="dualVf">—</b></div></div></div>
+ <div class="mission-box" id="motionMission" hidden><div><span class="eyebrow">YOUR SCIENCE MISSION</span><h3 id="missionQuestion">—</h3><p id="missionHint">با استفاده از داده‌های آزمایش، پاسخ را محاسبه کن.</p></div><form id="missionForm"><label for="missionAnswer">پاسخ تو <small id="missionUnit"></small></label><div class="answer-entry"><input id="missionAnswer" type="text" inputmode="decimal" autocomplete="off" placeholder="عدد را وارد کن"><button type="submit">ثبت پاسخ</button></div><div id="missionFeedback" aria-live="polite"></div></form></div>
+ <div class="motion-footnote">یادآوری: تندی متوسط از مسافت کل و اندازهٔ سرعت متوسط از جابه‌جایی به دست می‌آید. در شتاب متوسط، تغییر بردار سرعت را در نظر بگیر.</div>
+</section>
+<section class="play-panel" id="playPanel">
+ <div class="play-head"><div><span class="eyebrow" id="gameEyebrow">CHALLENGE 01</span><h2 id="gameTitle">کارآگاه ابزارها</h2></div><div class="round-info"><span id="roundLabel">پرسش ۱ از ۵</span><span class="score-pill">امتیاز: <b id="roundScore">۰</b></span></div></div>
+ <div class="progress-track"><span id="progressBar"></span></div>
+ <div class="question-box"><span class="question-label">مأموریت تو</span><h3 id="questionText">برای اندازه‌گیری شدت جریان الکتریکی در مدار از کدام وسیله استفاده می‌کنیم؟</h3><div class="question-hint" id="questionHint">به کاربرد هر وسیله در آزمایش فکر کن.</div></div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="play-actions"><button id="nextBtn" disabled>پرسش بعدی <span>←</span></button><button class="reset-btn" id="restartBtn">شروع دوباره</button></div>
+</section>
+<footer><span>فراهوش نوین</span><span>بازی کن، بیازما، یاد بگیر</span><a href="index.html">ورود به میز آزمایشگاه</a></footer>
+</main>
+</div>
+<script src="assets/games.js"></script><script src="assets/motion-game.js"></script>
+</body></html>
