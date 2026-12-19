@@ -33,7 +33,7 @@ function applySettings(){
  reset(false);
 }
 function lockControls(locked){
- ["routePreset","routeVehicle","routeDistanceInput","routeDurationInput"].forEach(id=>$(id).disabled=locked);
+ ["routeVehicle","routeDistanceInput","routeDurationInput"].forEach(id=>$(id).disabled=locked);
 }
 function setStatus(value){$("routeStatus").textContent=value;const panel=$("experimenterControlStatus");if(panel)panel.textContent=value;}
 function syncButtons(){
