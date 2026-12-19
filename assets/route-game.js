@@ -34,7 +34,7 @@ function applySettings(){
 function lockControls(locked){
  ["routePreset","routeVehicle","routeDistanceInput","routeDurationInput"].forEach(id=>$(id).disabled=locked);
 }
-function syncButtons(){
+function setStatus(value){setStatus(value;const panel=$("experimenterControlStatus");if(panel)panel.textContent=value;}\nfunction syncButtons(){
  $("routeStart").disabled=running;
  $("routeStart").textContent=progress>0?"▶ ادامه حرکت":"▶ شروع حرکت";
  $("routePause").disabled=!running;
@@ -52,27 +52,27 @@ function updateReadout(dt=0){
 function reset(showHint=true){
  if(raf)cancelAnimationFrame(raf);
  raf=0;running=false;progress=0;elapsed=0;last=0;state="ready";lockControls(false);
- $("routeStatus").textContent="آماده حرکت";
+ setStatus("آماده حرکت");
  $("routeHint").textContent=showHint?"تنظیمات را تغییر بده یا حرکت را شروع کن.":"تنظیمات ثبت شد؛ محیط سه‌بعدی آماده آزمایش است.";
  syncButtons();updateReadout();
 }
 function finish(){
  running=false;raf=0;progress=total;elapsed=duration();last=0;state="complete";lockControls(false);
- $("routeStatus").textContent="حرکت به پایان رسید";
+ setStatus("حرکت به پایان رسید");
  $("routeHint").textContent="آزمایش کامل شد. برای اجرای دوباره، دکمه اجرای دوباره را بزن.";
  syncButtons();updateReadout();
 }
 function start(){
  if(running||state==="complete")return;
  running=true;state="running";lockControls(true);
- $("routeStatus").textContent="در حال حرکت";
+ setStatus("در حال حرکت");
  $("routeHint").textContent="حرکت ادامه دارد؛ برای نگه‌داشتن پژوهشگر «توقف موقت» را بزن.";
  last=0;syncButtons();raf=requestAnimationFrame(frame);
 }
 function pause(){
  if(!running)return;
  running=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;state="paused";
- $("routeStatus").textContent="حرکت متوقف شده است";
+ setStatus("حرکت متوقف شده است");
  $("routeHint").textContent="آزمایش در همین موقعیت متوقف است؛ می‌توانی ادامه بدهی یا با «گام بعدی» یک ثانیه جلو بروی.";
  syncButtons();
 }
@@ -85,7 +85,7 @@ function stepForward(){
  state="paused";
  updateReadout(1);
  if(elapsed>=duration()-.0001){finish();return;}
- $("routeStatus").textContent="حرکت مرحله‌ای";
+ setStatus("حرکت مرحله‌ای");
  $("routeHint").textContent="یک ثانیه به آزمایش اضافه شد؛ برای گام بعدی دوباره بزن یا حرکت را ادامه بده.";
  syncButtons();
 }
