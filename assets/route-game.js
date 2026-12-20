@@ -57,7 +57,7 @@ function updateReadout(dt=0){
 }
 function reset(showHint=true){
  if(raf)cancelAnimationFrame(raf);raf=0;running=false;progress=0;elapsed=0;last=0;state="ready";lockControls(false);
- setStatus("آماده حرکت");$("routeHint").textContent=showHint?"مسیر و زمان را تعیین کن یا حرکت را شروع کن.":"مسیر از A تا B تنظیم شد؛ آماده آزمایش هستی.";
+ setStatus("آماده حرکت");$("routeHint").textContent=shape==="circle"?"نمای مسیر دایره‌ای از بالا تنظیم شده است؛ تمام کمان، نقطه‌های A و B و حرکت پژوهشگر را یک‌جا دنبال کن.":(showHint?"مسیر و زمان را تعیین کن یا حرکت را شروع کن.":"مسیر از A تا B تنظیم شد؛ آماده آزمایش هستی.");
  syncButtons();updateReadout();
 }
 function finish(){
