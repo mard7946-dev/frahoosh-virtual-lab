@@ -51,7 +51,7 @@
   const propRoot=new THREE.Group();scene.add(propRoot);
   const actorRoot=new THREE.Group();scene.add(actorRoot);
   let curve=null,pathLength=0,actor=null,vehicle="walk",walkRig=null,vehicleRig=null,clock=0;
-  let cameraYaw=2.2,cameraDistance=10,dragging=false,lastPointer=null;
+  let cameraYaw=2.2,cameraDistance=10,dragging=false,lastPointer=null,topDownMode=false,topDownTarget=v(0,0,0),topDownHeight=40;
   const v=(x,y,z)=>new THREE.Vector3(x,y,z);
   function addMesh(parent,geometry,material,x=0,y=0,z=0,cast=true){
     const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;
@@ -79,7 +79,7 @@
   }
   function buildRouteProps(){
     while(propRoot.children.length)propRoot.remove(propRoot.children[0]);
-    if(!curve)return;
+    if(!curve||topDownMode)return;
     const poleMat=mat(0x4c5558),lampMat=mat(0xffe6a1);
     for(let i=1;i<20;i++){
       const t=i/20,p=curve.getPointAt(t),tan=curve.getTangentAt(t).normalize(),n=v(tan.z,0,-tan.x).normalize();
@@ -240,8 +240,24 @@
     else {walkRig=makeHuman(actorRoot,false);actor=walkRig.group;}
     if(curve)update(0,0);
   }
+  let curvePoints=[];
+  function positionTopCamera(){
+    if(!topDownMode||!curve)return;
+    const xs=curvePoints.map(p=>p.x),zs=curvePoints.map(p=>p.z);
+    const minX=Math.min(...xs),maxX=Math.max(...xs),minZ=Math.min(...zs),maxZ=Math.max(...zs);
+    topDownTarget.set((minX+maxX)/2,0,(minZ+maxZ)/2);
+    const spanX=Math.max(12,maxX-minX+18),spanZ=Math.max(12,maxZ-minZ+18);
+    const aspect=Math.max(.35,camera.aspect||1);
+    const fitSpan=Math.max(spanZ,spanX/aspect);
+    topDownHeight=Math.max(24,(fitSpan/2)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*1.22);
+    camera.up.set(0,0,-1);
+    camera.position.set(topDownTarget.x,topDownHeight,topDownTarget.z);
+    camera.lookAt(topDownTarget);
+  }
   function setRoute(rawPoints){
     const pts=rawPoints.map(p=>v(p.x,0,-p.z));
+    curvePoints=pts;
+    topDownMode=rawPoints.length>=50;
     const cumulative=[0];
     for(let i=1;i<pts.length;i++)cumulative.push(cumulative[i-1]+pts[i].distanceTo(pts[i-1]));
     pathLength=cumulative[cumulative.length-1];
@@ -260,6 +276,8 @@
     };
     buildRoad();
     buildRouteProps();
+    if(topDownMode)positionTopCamera();
+    else camera.up.set(0,1,0);
     if(actor)update(0,0);
     return pathLength;
   }
@@ -287,15 +305,18 @@
       }
     }
     if(vehicle==="car"&&vehicleRig?.wheels)vehicleRig.wheels.forEach(w=>w.rotation.y+=dt*6);
-    const behind=v(-tan.x,0,-tan.z);
-    const desired=p.clone().add(behind.multiplyScalar(cameraDistance)).add(v(0,5.1,0));
-    if(cameraYaw){const offset=desired.clone().sub(p).applyAxisAngle(v(0,1,0),cameraYaw);desired.copy(p).add(offset);}
-    camera.position.lerp(desired,.12);
-    camera.lookAt(p.clone().add(v(0,1.15,0)));
+    if(!topDownMode){
+      const behind=v(-tan.x,0,-tan.z);
+      const desired=p.clone().add(behind.multiplyScalar(cameraDistance)).add(v(0,5.1,0));
+      if(cameraYaw){const offset=desired.clone().sub(p).applyAxisAngle(v(0,1,0),cameraYaw);desired.copy(p).add(offset);}
+      camera.position.lerp(desired,.12);
+      camera.lookAt(p.clone().add(v(0,1.15,0)));
+    }
   }
   function resize(){
     const w=Math.max(320,host.clientWidth),h=Math.max(300,host.clientHeight);
     camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+    if(topDownMode)positionTopCamera();
   }
   function render(){
     if(host.offsetParent!==null)renderer.render(scene,camera);
